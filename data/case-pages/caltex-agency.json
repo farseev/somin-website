@@ -1,0 +1,113 @@
+{
+  "key": "caltex-agency",
+  "slug": "brands-caltex-malaysia-case-study",
+  "section": "brands",
+  "client": "Caltex Malaysia",
+  "client_short": "Caltex Malaysia",
+  "seo_title": "Caltex Malaysia Case Study: Fuel Category Whitespace | SOMIN",
+  "description": "SOMIN read 12 months of Malaysian fuel content for Caltex, found loyalty and promos at 41% of voice and engine care at 8%, and built a Techron-led plan.",
+  "eyebrow": "Brand case study · Fuel retail · Malaysia",
+  "h1": "Loyalty takes 41% of Malaysia's fuel voice, Caltex can own engine care",
+  "h1_em": "Caltex can own engine care",
+  "lede": "SOMIN read 12 months of Malaysian fuel content from Caltex, Shell, BHPetrol, Petron and creators. Loyalty and promos took 41% of category voice and engine performance 8%, so SOMIN built a Techron-led plan.",
+  "meta_line": "A SOMIN strategic pitch · July 2025 – July 2026 · Malaysia",
+  "stats": [
+    {
+      "num": "41",
+      "unit": "%",
+      "label": "Category voice on loyalty and promos"
+    },
+    {
+      "num": "8",
+      "unit": "%",
+      "label": "Category voice on engine care"
+    },
+    {
+      "num": "27",
+      "unit": "",
+      "label": "Creative concepts"
+    }
+  ],
+  "challenge": {
+    "title": "Malaysia's fuel brands crowd into promos, rewards and loyalty",
+    "body": "In the last 90 days, Community, Loyalty & Recognition took 41% of category conversation, Everyday Value, Rewards & Convenience 34% and Fuel Cost, Trust & Affordability 22%."
+  },
+  "approach": {
+    "title": "Caltex, competitor and creator cohorts read over four quarters",
+    "points": [
+      "Trend studies in four quarterly windows.",
+      "Whitespace studies on Caltex (80 posts), competitors (437) and creators (1,365).",
+      "Five territories scored, from whitespace to blocked, each with a move.",
+      "Pillars built on SOMIN insight chains: persona, tension, angle and story."
+    ]
+  },
+  "findings_title": "Engine care is open, loyalty is blocked for Caltex",
+  "findings": [
+    {
+      "title": "Engine care: 8% of brand voice, but creators post heavily",
+      "body": "Led by the Automotive Innovator (n=304) and Modern Gearhead (n=143) cohorts."
+    },
+    {
+      "title": "Loyalty rose from 31% to 41%, blocked for Caltex",
+      "body": "Competitors own generic loyalty."
+    },
+    {
+      "title": "Everyday value grew from 6% to 22%, a contested space",
+      "body": "Caltex Rewards, CaltexGO and StarCash let Caltex differentiate and deepen it."
+    }
+  ],
+  "delivered": {
+    "title": "A 12-week Techron-led calendar with 27 creative concepts",
+    "points": [
+      "A five-territory opportunity map with verdicts and moves",
+      "Pillars: The Techron Truth (50%), Further for Less (30%), Enjoy the Journey (20%)",
+      "A TOFU, MOFU and BOFU activation per pillar, with a lead proposition and creator partners",
+      "Three posts a week around Merdeka Day and Malaysia Day, plus one moment ready to brief"
+    ]
+  },
+  "quote": {
+    "text": "Caltex should stop competing for the crowded loyalty conversation and lead the one the category left behind.",
+    "source": "From the SOMIN strategic pitch"
+  },
+  "outcome": {
+    "title": "Caltex should lead with Techron on engine-care questions",
+    "body": "Techron is the credible answer to the audience's engine-care questions. Caltex deepens value through its rewards, enters community only through 'Enjoy the Journey', and SOMIN keeps watching for the next gap."
+  },
+  "faq": [
+    {
+      "q": "Why lead with engine performance?",
+      "a": "It is the audience's biggest automotive conversation yet gets 8% of brand voice, and only Caltex has Techron."
+    },
+    {
+      "q": "Why not compete on loyalty?",
+      "a": "Competitors own generic loyalty, so SOMIN advises entering only through the 'journey' lens."
+    },
+    {
+      "q": "How was the data scoped?",
+      "a": "Four quarterly windows from July 2025 to July 2026, plus whitespace studies. With no 2024 data, trends are single-cycle."
+    },
+    {
+      "q": "What does 'audience' mean in this pitch?",
+      "a": "Creator content made for that audience, used as a proxy: SOMIN measures content supply, not demand."
+    }
+  ],
+  "slides": [
+    {
+      "file": "/assets/img/cases/slides/caltex-agency-1.webp",
+      "caption": "27 concepts, nine per pillar",
+      "alt": "Grid of 27 Caltex creative concepts arranged by pillar (The Techron Truth, Further for Less, Enjoy the Journey) across TOFU, MOFU and BOFU."
+    },
+    {
+      "file": "/assets/img/cases/slides/caltex-agency-2.webp",
+      "caption": "Category conversation by territory",
+      "alt": "Bar chart of Malaysian fuel-category share of conversation: Community, Loyalty & Recognition 41%, Everyday Value 34%, Fuel Cost 22%, Engine Performance & Vehicle Care 8%."
+    },
+    {
+      "file": "/assets/img/cases/slides/caltex-agency-3.webp",
+      "caption": "A 12-week publishing rhythm",
+      "alt": "Twelve-week calendar grid allocating posts across three pillars at 50%, 30% and 20%, with Merdeka Day and Malaysia Day marked."
+    }
+  ],
+  "image_prompt": "A car being refuelled at a modern petrol station forecourt at dusk in tropical Malaysia, rain-slick tarmac reflecting warm canopy lights, palm trees beyond. No text, no logos, no brand marks, no recognisable people.",
+  "published": "2026-08-10"
+}

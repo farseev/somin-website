@@ -1,0 +1,111 @@
+{
+  "key": "indrive-ph-google-paid-media-brief-final",
+  "slug": "brands-indrive-philippines-case-study",
+  "section": "brands",
+  "client": "inDrive",
+  "client_short": "inDrive",
+  "seo_title": "inDrive Case Study: Philippine Google Display Ads | SOMIN",
+  "description": "SOMIN read 24 months of Philippine ride-hailing Google Ads, found no brand runs bespoke display creative, and built 108 inDrive banners on 3 pillars.",
+  "eyebrow": "Brand case study · Ride-hailing · Philippines",
+  "h1": "inDrive's rivals buy app installs on Google, leaving brand display empty",
+  "h1_em": "leaving brand display empty",
+  "lede": "For inDrive, SOMIN analysed 24 months of commuter-focused Google ads from 7 Philippine ride-hailing and delivery brands. inDrive had 169 brand detections, behind Maxim and Angkas; rivals ran almost only app-install campaigns.",
+  "meta_line": "A SOMIN brand briefing · Aug 2024 to Aug 2026 · Philippines · Commuters",
+  "stats": [
+    {
+      "num": "24",
+      "unit": "months",
+      "label": "Of Google Ads"
+    },
+    {
+      "num": "7",
+      "unit": "",
+      "label": "Brands tracked"
+    },
+    {
+      "num": "108",
+      "unit": "banners",
+      "label": "Across 3 pillars"
+    }
+  ],
+  "challenge": {
+    "title": "Why the brief moved from Grab to inDrive and commuters",
+    "body": "Grab, the original subject, ran no Google Ads of its own in 24 months; its measured paid media was 100% Facebook. inDrive has a real Google footprint."
+  },
+  "approach": {
+    "title": "8 quarterly studies of commuter-filtered Google paid media",
+    "points": [
+      "Used only Google Search, Search Partners, Display Network and YouTube ads.",
+      "Tracked tensions, personas and formats each quarter.",
+      "Sorted narratives into owned, whitespace, contested and fading lanes.",
+      "Built persona-to-proposition insight chains.",
+      "Took colours and tone from inDrive's organic posts."
+    ]
+  },
+  "findings_title": "App-install sameness, ownable fairness and Angkas-held safety",
+  "findings": [
+    {
+      "title": "One format for everyone",
+      "body": "All 194 sampled creatives in Year 1 and 179 of 185 in Year 2 were app-install campaigns; none was bespoke, brand-led display."
+    },
+    {
+      "title": "Fairness is ownable",
+      "body": "It is inDrive's top brand trait, 91 detections to Affordability's 75. Rivals pitch lower cost generically; none contest agree-on-the-fare."
+    },
+    {
+      "title": "Safety belongs to Angkas, for now",
+      "body": "Safety and trust recurs in at least 4 of 8 quarters, Angkas at 85-100% share each time and inDrive at 0-3 posts."
+    }
+  ],
+  "delivered": {
+    "title": "A whitespace map, 3 insight chains and 108 inDrive banners",
+    "points": [
+      "7-brand share of voice",
+      "Quarterly trends labelled stable, falling or directional",
+      "Lanes: Fair Fare Control, Safety & Trust, Time & Traffic and fading eco-conscious commuting",
+      "3 insight chains with propositions",
+      "108 banners, headlines and CTAs 9 words or fewer"
+    ]
+  },
+  "quote": {
+    "text": "This is itself a whitespace: nobody in-category is running bespoke, brand-led Display creative",
+    "source": "From the SOMIN brief"
+  },
+  "outcome": {
+    "title": "inDrive should own fare-setting and claim Safety & Trust",
+    "body": "Lean display into “you set the fare together”, a claim only inDrive makes, and take the Safety & Trust whitespace. Frame time and traffic as loss aversion, not a louder congestion complaint."
+  },
+  "faq": [
+    {
+      "q": "Why does the case mention Grab?",
+      "a": "It was the original subject but had no Google Ads of its own, so the brief moved to inDrive."
+    },
+    {
+      "q": "What does the creative library include?",
+      "a": "SOMIN image-generate banners in inDrive's brand identity: 36 per pillar, 12 each for awareness, consideration and conversion."
+    },
+    {
+      "q": "Can the figures be checked?",
+      "a": "Yes. Every figure traces to a SOMIN platform ID in the brief's audit trail."
+    }
+  ],
+  "slides": [
+    {
+      "file": "/assets/img/cases/slides/indrive-ph-google-paid-media-brief-final-1.webp",
+      "caption": "Fair Fare Control banners",
+      "alt": "Grid of 12 inDrive display banners for the Fair Fare Control pillar, with lime green accents and lines such as 'Who really should set your ride's price?'"
+    },
+    {
+      "file": "/assets/img/cases/slides/indrive-ph-google-paid-media-brief-final-2.webp",
+      "caption": "Google Ads share of voice",
+      "alt": "Bar chart of Google Ads brand detections over 24 months: Maxim 406, Angkas 204, inDrive 169, GSM 15, Foodpanda 7, Grab 1, JoyRide 0"
+    },
+    {
+      "file": "/assets/img/cases/slides/indrive-ph-google-paid-media-brief-final-3.webp",
+      "caption": "Open commuter lanes",
+      "alt": "Whitespace map with four columns: Fair Fare Control as claimable, Safety & Trust as whitespace, Time & Traffic as contested and eco-conscious commuting as fading"
+    }
+  ],
+  "image_prompt": "Cinematic rush-hour street in Metro Manila, commuters waiting at the kerb as cars inch through traffic in a warm sunset haze, lime and deep navy tones. No text, no logos, no brand marks, no recognisable people.",
+  "published": "2026-10-08"
+}

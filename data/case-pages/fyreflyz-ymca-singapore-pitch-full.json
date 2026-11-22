@@ -1,0 +1,111 @@
+{
+  "key": "fyreflyz-ymca-singapore-pitch-full",
+  "slug": "agencies-fyreflyz-ymca-case-study",
+  "section": "agencies",
+  "client": "YMCA of Singapore",
+  "client_short": "YMCA Singapore",
+  "seo_title": "YMCA Singapore Case Study: Content Distribution | SOMIN",
+  "description": "Fyreflyz used SOMIN to read 416 posts from YMCA of Singapore and six peers: the same story earned 54 engagements on Instagram and 1 on Facebook.",
+  "eyebrow": "Agency case study · Youth charity · Singapore",
+  "h1": "YMCA does not have a storytelling problem, it has a distribution problem",
+  "h1_em": "it has a distribution problem",
+  "lede": "Fyreflyz used SOMIN to read 416 posts from YMCA of Singapore and six peers over 90 days. The same story earned 54 engagements on Instagram and 1 on Facebook, and no one ran paid ads.",
+  "meta_line": "A SOMIN agency pitch · 22 May to 20 Aug 2026 · Singapore",
+  "stats": [
+    {
+      "num": "416",
+      "unit": "posts",
+      "label": "Across seven organisations"
+    },
+    {
+      "num": "54",
+      "unit": "x",
+      "label": "Same story, two channels"
+    },
+    {
+      "num": "0",
+      "unit": "",
+      "label": "Paid ads in 12 months"
+    }
+  ],
+  "challenge": {
+    "title": "YMCA's 18.8% share of category content earns 18.0% of engagement",
+    "body": "SHINE Children & Youth Services posts 77 times to YMCA's 78 yet earns 49% more engagement. The pitch had to find the leak."
+  },
+  "approach": {
+    "title": "80 YMCA posts against 407 from six peers",
+    "points": [
+      "Put YMCA and six peers in one SOMIN workspace.",
+      "Audited 50 YMCA posts by channel, format, tone and framing, using medians.",
+      "Checked 12 months of paid ads across all seven.",
+      "Tracked four monthly trend windows and mapped territory YMCA leaves open.",
+      "Built three territories from SOMIN personas, tensions and stories."
+    ]
+  },
+  "findings_title": "Where YMCA's engagement leaks: channel, guests and territory",
+  "findings": [
+    {
+      "title": "Same story, 54x apart",
+      "body": "It was a vocational-training story. Facebook takes 30% of output for a median of 3, against 19 on Instagram."
+    },
+    {
+      "title": "The best post was a guest's",
+      "body": "A guest's post on a YMCA event drew the quarter's top 383 engagements. YMCA's own post earned 0."
+    },
+    {
+      "title": "The strongest territory is under-used",
+      "body": "Impact You Can See returns 27.45 per post against a 19.7 average, on 29 of 80 posts (36%). Inclusion takes 41% but returns least, 17.12."
+    }
+  ],
+  "delivered": {
+    "title": "Three territories, 21 propositions and 54 creatives for YMCA",
+    "points": [
+      "Activations for Impact You Can See, Everyday Good and Champions of Inclusion",
+      "21 SOMIN propositions, five in full",
+      "40 dated slots in 13 weeks, each tied to a moment trigger",
+      "Illustrative paid-funnel tiers of S$30,000, S$60,000 and S$120,000",
+      "Creatives across three pillars and funnel stages"
+    ]
+  },
+  "quote": {
+    "text": "Nothing about the story was wrong. The distribution was.",
+    "source": "From the SOMIN pitch"
+  },
+  "outcome": {
+    "title": "YMCA should fix distribution before making more content",
+    "body": "The first moves cost nothing: halve Facebook organic posts, add a retargeting pixel and donor-nurture audiences, and brief guests who post about YMCA. Projected engagement per organic post: 19.7 to 26.0 in 13 weeks."
+  },
+  "faq": [
+    {
+      "q": "What data did the YMCA pitch use?",
+      "a": "Public posts from YMCA and six peers, 22 May to 20 Aug 2026, and 12 months of paid ads. No audience or donation data."
+    },
+    {
+      "q": "Why cut Facebook instead of adding content?",
+      "a": "Facebook's median is 3 per post, so the effort moves to Instagram and Facebook carries paid distribution only."
+    },
+    {
+      "q": "Are the pitch targets guaranteed?",
+      "a": "They are projections from category benchmarks and YMCA's baselines. Data starts on 21 Apr 2026."
+    }
+  ],
+  "slides": [
+    {
+      "file": "/assets/img/cases/slides/fyreflyz-ymca-singapore-pitch-full-1.webp",
+      "caption": "Impact You Can See awareness creatives",
+      "alt": "Six SOMIN-generated social ad concepts for YMCA of Singapore's Impact You Can See pillar, each pairing a young person's portrait with a short red and navy headline"
+    },
+    {
+      "file": "/assets/img/cases/slides/fyreflyz-ymca-singapore-pitch-full-2.webp",
+      "caption": "Occupied and open content territory",
+      "alt": "Bar chart comparing YMCA's share of content with the category's across occupied pillars and open territories such as partnerships, philanthropy and CSR"
+    },
+    {
+      "file": "/assets/img/cases/slides/fyreflyz-ymca-singapore-pitch-full-3.webp",
+      "caption": "Social impact rising, festive posting falling",
+      "alt": "Line chart of four monthly windows showing social-impact content rising from 16.5% to 31.9% of category posts while festive content falls"
+    }
+  ],
+  "image_prompt": "Young trainees in a bright vocational training kitchen in Singapore pulling fresh loaves from an oven while a mentor looks on, warm window light, cinematic depth of field, no text, no logos, no brand marks.",
+  "published": "2026-09-21"
+}
