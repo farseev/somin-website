@@ -1307,6 +1307,18 @@ def build_case_pages(manifest):
   </div>
 </div></section>
 '''
+        vnode = None
+        if c.get('video'):
+            v = c['video']
+            body += (f'<section class="sec sec--dark cs-video" aria-label="Video walkthrough"><div class="container">'
+                     f'<div class="sec-head sec-head--center"><p class="eyebrow">The walkthrough</p><h2>{E(v["title"])}</h2><p>{E(v["description"])}</p></div>'
+                     f'<figure class="cs-video-frame"><video controls playsinline preload="none" width="1280" height="720" poster="/assets/video/{E(v["key"])}.webp" '
+                     f'aria-label="{E(v["title"])}"><source src="/assets/video/{E(v["key"])}.mp4" type="video/mp4"></video></figure>'
+                     + (f'<p class="cs-rel-all"><a href="{E(v["channel"])}" target="_blank" rel="noopener" data-gtm-id="case_{gid}_youtube">More episodes on the Marketing Mondays YouTube channel</a></p>' if v.get('channel') else '')
+                     + '</div></section>\n')
+            vnode = {"@type": "VideoObject", "@id": absu(path) + f'#video-{v["key"]}', "name": v['title'], "description": v['description'],
+                     "thumbnailUrl": absu(f'/assets/video/{v["key"]}.webp'), "contentUrl": absu(f'/assets/video/{v["key"]}.mp4'),
+                     "uploadDate": v['upload_date'], "duration": v['duration'], "publisher": {"@id": f"{BASE}/#organization"}, "inLanguage": "en"}
         funnel = funnel_section(c['slug'], cs, native=True)
         if funnel:
             body += funnel
@@ -1336,7 +1348,10 @@ def build_case_pages(manifest):
                  f'<a class="btn btn--ghost" href="{CAL_CASES}" data-gtm-id="case_{gid}_footer_call">Book a walkthrough</a></div></div></section>')
         meta['og_title'] = meta['twitter_title'] = c['h1']
         meta['jsonld'] = []
-        build_native_page(meta, body, schema=case_schema(meta, path, c['h1'], label, c['section'], [sl['file'] for sl in slides]))
+        schema = case_schema(meta, path, c['h1'], label, c['section'], [sl['file'] for sl in slides])
+        if vnode:
+            schema.append(vnode)
+        build_native_page(meta, body, schema=schema)
         metas.append(meta)
     return metas
 

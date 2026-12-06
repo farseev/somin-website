@@ -1,0 +1,127 @@
+{
+  "key": "vaseline-uk",
+  "slug": "brands-vaseline-uk-case-study",
+  "section": "brands",
+  "client": "Vaseline UK",
+  "client_short": "Vaseline UK",
+  "seo_title": "Vaseline UK Case Study: Product-Led Social | SOMIN",
+  "description": "An independent SOMIN study of 1,361 UK skincare posts: a typical Vaseline post earned 488 interactions, CeraVe 121, and none of its top 10 showed a face.",
+  "eyebrow": "Brand case study · Skincare · United Kingdom",
+  "h1": "Vaseline UK wins on social by making the product the hero, not a face",
+  "h1_em": "not a face",
+  "lede": "An independent SOMIN study, not commissioned by Vaseline. We read 1,361 organic posts from Vaseline UK and seven skincare rivals, September to November 2026. A typical Vaseline post earned 488 interactions, against 121 for CeraVe and 63 for NIVEA. None of its top ten posts showed a full face; eight of the rivals' top ten did.",
+  "meta_line": "An independent SOMIN study of public data · Organic posts 2 Sep – 30 Nov 2026 · Meta estimates Jun – Nov 2026 · United Kingdom · Not commissioned by Vaseline or Unilever",
+  "stats": [
+    {
+      "num": "488",
+      "unit": "",
+      "label": "Interactions on a typical Vaseline UK post"
+    },
+    {
+      "num": "178,604",
+      "unit": "",
+      "label": "Interactions on its best post, across 3 platforms"
+    },
+    {
+      "num": "69.9",
+      "unit": "%",
+      "label": "Of its interactions from the top 10 posts"
+    }
+  ],
+  "challenge": {
+    "title": "What worked for Vaseline UK in the feed after Baseline",
+    "body": "In August 2026 a creator's pronunciation turned Vaseline into Baseline and the brand ran a mock rebrand. Coverage praised the stunt. We asked what actually earned attention in the three months after it, for Vaseline and for NIVEA, CeraVe, E45, Aveeno, Palmer's, Eucerin and Carmex."
+  },
+  "approach": {
+    "title": "1,361 posts and eight brands' Meta reach, read side by side",
+    "points": [
+      "Every organic Facebook, Instagram and TikTok post from the eight brands, 2 September to 30 November 2026, tagged by SOMIN for tone, audience, need, emotion and format.",
+      "The same creative posted on several platforms counted once, with its interactions summed: 123 distinct Vaseline pieces and 636 rival pieces.",
+      "Each tag's lift measured against Vaseline's own median on the same platform, across all 255 Vaseline posts.",
+      "UK Meta budgets estimated from Meta Ad Library reach and a Reach Planner forecast, shown as ranges, not spend data."
+    ]
+  },
+  "findings_title": "Three things Vaseline UK's top 10 posts have in common",
+  "findings": [
+    {
+      "title": "None of Vaseline UK's top 10 posts shows a full face",
+      "body": "The tins and tubs carry the frame: piled up, falling, worn as a top, stuck on nails. Eight of the rivals' top ten posts lead with a creator, a presenter or a dermatologist."
+    },
+    {
+      "title": "Video earns 1.8x; tag-a-friend prompts about a third",
+      "body": "Across 255 Vaseline posts, video drew about 1.8 times the interactions of static images. Posts tagged as community engagement earned about a third of the brand's typical numbers, giveaways about half."
+    },
+    {
+      "title": "About half of Vaseline UK's Meta reach was aged 55 or over",
+      "body": "An estimated £20,619 on Meta over six months, around 3% of the eight brands' estimated £663,147. CeraVe and Aveeno each put roughly two-thirds of their reach into 18 to 34-year-olds."
+    }
+  ],
+  "delivered": {
+    "title": "A live dashboard, four audience reads and a narrated walkthrough",
+    "points": [
+      "A dashboard comparing Vaseline UK with seven rivals and five UK creators, organic and paid, every number linked to its posts",
+      "Four audience lenses compared: Baseline meme fans, specialist switchers, beauty-hack creators and runners",
+      "Estimated UK Meta budgets per brand, per month and per audience, with ranges and method",
+      "Pillars, value propositions, rendered creative concepts and a four-week content plan per audience",
+      "A seven-minute narrated walkthrough, Marketing Mondays Episode 22"
+    ]
+  },
+  "quote": {
+    "text": "If your product walked into the frame alone, with no presenter, no prize and no prompt, would anyone stop scrolling?",
+    "source": "From Marketing Mondays, Episode 22"
+  },
+  "outcome": {
+    "title": "Vaseline UK's paid media should follow what its organic proves",
+    "body": "The posts that won made the product the character and asked people who they are, not to comment. The paid budget reached a different, older audience. The study's three rules: make the product the character, ask for identity rather than engagement, and let paid follow what organic has already proven."
+  },
+  "video": {
+    "key": "marketing-mondays-ep22",
+    "title": "Watch the Vaseline UK walkthrough: Marketing Mondays Episode 22",
+    "description": "A seven-minute narrated walkthrough of the dashboard behind this study: the top posts on each side, the SOMIN concepts they share, the four audiences and the estimated Meta budgets.",
+    "duration": "PT7M25S",
+    "upload_date": "2026-12-07T09:00:00+08:00",
+    "channel": "https://www.youtube.com/@marketing-mondays"
+  },
+  "faq": [
+    {
+      "q": "Is Vaseline a SOMIN client?",
+      "a": "No. This is an independent SOMIN study of public data: organic posts, the Meta Ad Library and a Meta Reach Planner forecast. It was not commissioned by, reviewed by or affiliated with Vaseline or Unilever."
+    },
+    {
+      "q": "What counts as an interaction?",
+      "a": "Likes or reactions, plus comments and shares, on organic Facebook, Instagram and TikTok posts. Boosted reach cannot be separated from organic reach in public data."
+    },
+    {
+      "q": "How were the Meta budgets estimated?",
+      "a": "UK reach from Meta Ad Library transparency data, multiplied by frequency and CPM from a Reach Planner forecast and a public UK CPM benchmark. They are estimates with a range, and Vaseline's figure is a floor: retailers' ads that mention Vaseline are not counted."
+    },
+    {
+      "q": "Why did tag-a-friend posts underperform?",
+      "a": "Asking for engagement got less of it. Vaseline's best posts offered an identity instead, such as tell us you're a Cocoa Radiant girl, and the comments followed."
+    },
+    {
+      "q": "Can I watch the analysis?",
+      "a": "Yes. Marketing Mondays Episode 22 walks through the dashboard in seven minutes; it is embedded on this page and on the Marketing Mondays YouTube channel."
+    }
+  ],
+  "slides": [
+    {
+      "file": "/assets/img/cases/slides/vaseline-uk-1.webp",
+      "caption": "Vaseline UK's top 10 organic posts",
+      "alt": "SOMIN dashboard grid of Vaseline UK's ten most-engaged posts from September to November 2026, led by a crate of Cocoa Radiant products with 178,604 interactions."
+    },
+    {
+      "file": "/assets/img/cases/slides/vaseline-uk-2.webp",
+      "caption": "Typical post by brand",
+      "alt": "SOMIN dashboard table of median interactions per organic post: Vaseline 488, Eucerin 366, CeraVe 121, NIVEA 63, Carmex 50, Aveeno 39, Palmer's 33 and E45 29."
+    },
+    {
+      "file": "/assets/img/cases/slides/vaseline-uk-3.webp",
+      "caption": "Who each brand reached on Meta",
+      "alt": "SOMIN dashboard heat table of estimated UK Meta reach by age band for eight skincare advertisers, with Vaseline's reach weighted towards people aged 55 and over."
+    }
+  ],
+  "cta_body": "The full independent study as a PDF: brand medians, both top-10 sets, the SOMIN concepts behind them, and the Meta estimates with their method. Free, straight after a short form.",
+  "image_prompt": "Wide editorial still-life on a deep dark teal-black background with soft teal rim light; a playful pile of small round unbranded tins in cocoa brown, rose pink and cobalt blue on the right. No text, no logos.",
+  "published": "2026-12-06"
+}
