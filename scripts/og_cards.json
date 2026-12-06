@@ -274,5 +274,11 @@
   "slug": "brands-karl-storz-case-study",
   "eyebrow": "Brand case study · KARL STORZ",
   "image": "static/assets/img/cases/karl-storz-apac.webp"
+ },
+ {
+  "name": "case-vaseline-uk",
+  "slug": "brands-vaseline-uk-case-study",
+  "eyebrow": "Brand case study · Vaseline UK",
+  "image": "static/assets/img/cases/bg/brands-vaseline-uk-case-study.webp"
  }
 ]
