@@ -744,6 +744,8 @@ def build(out_dir, base, entries, log=print):
 def write_sitemaps(out_dir, base, rows, dates=None):
     """sitemap.xml is a sitemap index; one sitemap per language, every URL with its hreflang alternates."""
     out_dir = Path(out_dir)
+    import datetime as _dt
+    today = _dt.date.today().isoformat()
     by_lang = {}
     for path, lastmod, pr, code, group in rows:
         by_lang.setdefault(code, []).append((path, lastmod, pr, group))
@@ -757,6 +759,8 @@ def write_sitemaps(out_dir, base, rows, dates=None):
         last = '1970-01-01'
         for path, lastmod, pr, group in by_lang[code]:
             lm = ((dates or {}).get(path) or lastmod or '')[:10]
+            if lm and lm > today:          # a post dated ahead of the build (scheduled) must not claim a future lastmod
+                lm = today
             last = max(last, lm or last)
             alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{hl}" href="{base}{p}"/>' for hl, p in (group or []))
             lines.append(f'<url><loc>{base}{path}</loc>' + (f'<lastmod>{lm}</lastmod>' if lm else '') + f'{alt}</url>')
