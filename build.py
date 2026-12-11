@@ -2562,7 +2562,8 @@ def main():
     build_redirects()
     save_dates()
     # every indexable page (legal pages excepted) gets its own static copy in 16 languages, with hreflang everywhere
-    rows, localized = i18n.build(OUT, BASE, [(p, PAGE_DATES.get(p) or lm, pr) for p, lm, pr in SITEMAP])
+    redirected = set(CFG.get('redirects', {}))           # a URL that redirects is not a page: keep it out of sitemaps and language copies
+    rows, localized = i18n.build(OUT, BASE, [(p, PAGE_DATES.get(p) or lm, pr) for p, lm, pr in SITEMAP if p not in redirected])
     # Insight Chain game content (loaded at run time): one translated copy of every case file per language
     sys.path.insert(0, str(ROOT / 'scripts'))
     import game_i18n
