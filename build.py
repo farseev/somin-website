@@ -2252,8 +2252,9 @@ def build_about_page(post_metas):
               ('Google for Startups AI First Programme', 'https://startup.google.com/programs/accelerator/singapore/'),
               ('IMDA SMEs Go Digital Pre-Approved Solution', 'https://smesgodigital.gov.sg/web/solution/20240259/somonitor'),
               ('Zapier Silver Agentic AI Partner', 'https://zapier.com/partnerdirectory/somin'),
+              ('G2 High Performer: 18 badges, Winter 2027', '/blog/somin-g2-high-performer-winter-2027/'),
               ('Google Cloud customer story', 'https://cloud.google.com/customers/somin-ai')]
-    awards_html = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, u in awards)
+    awards_html = ''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' if u.startswith('/') else f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(n)}</a></li>' for n, u in awards)
     labels = {'linkedin': 'LinkedIn', 'crunchbase': 'Crunchbase', 'cbinsights': 'CB Insights', 'g2.com': 'G2 reviews', 'capterra': 'Capterra reviews',
               'sourceforge': 'SourceForge', 'zapier': 'Zapier partner directory', 'smesgodigital': 'IMDA SMEs Go Digital listing'}
     prof = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(next((v for k, v in labels.items() if k in u), u))}</a></li>' for u in o['same_as'])
@@ -2433,7 +2434,7 @@ def build_sitemap():
             continue
         seen.add(path)
         alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{E(hl)}" href="{E(absu(h))}"/>' for hl, h in LOCALE_ALTERNATES.get(path, []))
-        rows.append(f'<url><loc>{absu(path)}</loc><lastmod>{(PAGE_DATES.get(path) or lastmod or TODAY)[:10]}</lastmod>{alt}</url>')
+        rows.append(f'<url><loc>{absu(path)}</loc><lastmod>{min((PAGE_DATES.get(path) or lastmod or TODAY)[:10], TODAY)}</lastmod>{alt}</url>')
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
            + '\n'.join(rows) + '\n</urlset>\n')
     (OUT / 'sitemap.xml').write_text(xml, encoding='utf-8')
