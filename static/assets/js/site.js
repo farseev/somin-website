@@ -358,6 +358,56 @@
   }
 
 
+
+  /* ---------- first visit: open the page in the visitor's language ----------
+     Only on an English page that has language copies, only when the visitor has never picked a language
+     (a pick in any language menu is saved as somin_hero_lang and always wins), never for crawlers.
+     Browser language first; if that is English or unsupported, the country from a geo-IP lookup
+     (get.geojs.io, cached per browser). ?lang=en keeps English and remembers it. */
+  (function autoLang() {
+    var html = d.documentElement;
+    if ((html.getAttribute('lang') || 'en').toLowerCase() !== 'en') return;
+    var saved = null; try { saved = localStorage.getItem('somin_hero_lang'); } catch (x) {}
+    if (/[?&]lang=en(&|$)/.test(w.location.search)) { try { localStorage.setItem('somin_hero_lang', 'en'); } catch (x) {} return; }
+    if (saved) return;
+    if (navigator.webdriver || /bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|embedly|whatsapp|telegram/i.test(navigator.userAgent || '')) return;
+    if (d.querySelectorAll('.lang-switch a[lang]').length < 2) return;
+    var BROWSER = { 'zh': 'zh-Hans', 'zh-cn': 'zh-Hans', 'zh-sg': 'zh-Hans', 'zh-hans': 'zh-Hans', 'zh-tw': 'zh-Hant', 'zh-hk': 'zh-Hant', 'zh-mo': 'zh-Hant', 'zh-hant': 'zh-Hant',
+      ja: 'ja', ko: 'ko', th: 'th', vi: 'vi', id: 'id', 'in': 'id', ms: 'ms', hi: 'hi', fil: 'fil', tl: 'fil', es: 'es', fr: 'fr', de: 'de', pt: 'pt', ar: 'ar', ru: 'ru', en: 'en' };
+    var COUNTRY = { CN: 'zh-Hans', TW: 'zh-Hant', HK: 'zh-Hant', MO: 'zh-Hant', JP: 'ja', KR: 'ko', TH: 'th', VN: 'vi', ID: 'id', MY: 'ms', IN: 'hi', PH: 'fil',
+      ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', DO: 'es', UY: 'es', PY: 'es', BO: 'es', CR: 'es', PA: 'es', HN: 'es', NI: 'es', SV: 'es',
+      FR: 'fr', BE: 'fr', LU: 'fr', MC: 'fr', DE: 'de', AT: 'de', CH: 'de', PT: 'pt', BR: 'pt', AO: 'pt', MZ: 'pt',
+      SA: 'ar', AE: 'ar', EG: 'ar', QA: 'ar', KW: 'ar', BH: 'ar', OM: 'ar', JO: 'ar', IQ: 'ar', DZ: 'ar', MA: 'ar', TN: 'ar', LB: 'ar', LY: 'ar',
+      RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru' };
+    var started = Date.now();
+    function go(code, source) {
+      if (!code || code === 'en') return;
+      var a = d.querySelector('.lang-switch a[lang="' + code + '"]');
+      if (!a || a.getAttribute('aria-current')) return;
+      var tp = a.pathname || '';
+      if (tp.slice(tp.indexOf('/', 1)) !== w.location.pathname) return;   // only the same page in that language, never a different page
+      track('language_auto', { language: code, source: source });
+      w.location.replace(a.href + w.location.search + w.location.hash);
+    }
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    var first = (langs[0] || '').toLowerCase(), b = BROWSER[first] || BROWSER[first.split('-')[0]];
+    if (b && b !== 'en') return go(b, 'browser');
+    var cc = null; try { cc = localStorage.getItem('somin_geo_country'); } catch (x) {}
+    if (cc) return go(COUNTRY[cc], 'country');
+    if (!w.fetch) return;
+    var ctl = w.AbortController ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 2500);
+    fetch('https://get.geojs.io/v1/ip/country', { cache: 'no-store', credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var c = (t || '').trim().toUpperCase();
+        if (!/^[A-Z]{2}$/.test(c)) return;
+        try { localStorage.setItem('somin_geo_country', c); } catch (x) {}
+        if (Date.now() - started < 4000 && (w.scrollY || 0) < 400) go(COUNTRY[c], 'country');   // never yank a page someone is already reading
+      })
+      .catch(function () {});
+  })();
+
   /* ---------- language-matched demo videos (<video data-demo-video="KEY">, [data-demo-open="KEY"]) ----------
      One narrated file per language at /assets/video/demo/KEY-<lang>.mp4 (+ .webp poster). The file follows the page
      language (<html lang>) and switches when it changes, in place or by navigation. */
