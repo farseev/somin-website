@@ -1307,6 +1307,31 @@ def build_case_pages(manifest):
   </div>
 </div></section>
 '''
+        vnode = None
+        dnode = None
+        if c.get('demo'):
+            dm = c['demo']; dk = E(dm['key'])
+            body += (f'<section class="sec sec--dark cs-video cs-video--demo" aria-label="Demo video"><div class="container">'
+                     f'<div class="sec-head sec-head--center"><p class="eyebrow">{E(dm.get("eyebrow") or "The 5-minute demo")}</p><h2>{E(dm["title"])}</h2><p>{E(dm["description"])}</p></div>'
+                     f'<figure class="cs-video-frame"><video data-demo-video="{dk}" controls playsinline preload="none" width="1920" height="1080" poster="/assets/video/demo/{dk}-en.webp" '
+                     f'aria-label="{E(dm["title"])}"><source src="/assets/video/demo/{dk}-en.mp4" type="video/mp4"></video></figure>'
+                     + (f'<p class="cs-video-note">{E(dm["note"])}</p>' if dm.get('note') else '')
+                     + '</div></section>\n')
+            dnode = {"@type": "VideoObject", "@id": absu(path) + f'#video-{dm["key"]}', "name": dm['title'], "description": dm['description'],
+                     "thumbnailUrl": absu(f'/assets/video/demo/{dm["key"]}-en.webp'), "contentUrl": absu(f'/assets/video/demo/{dm["key"]}-en.mp4'),
+                     "uploadDate": dm['upload_date'], "duration": dm['duration'], "publisher": {"@id": f"{BASE}/#organization"}, "inLanguage": "en",
+                     "width": 1920, "height": 1080}
+        if c.get('video'):
+            v = c['video']
+            body += (f'<section class="sec sec--dark cs-video" aria-label="Video walkthrough"><div class="container">'
+                     f'<div class="sec-head sec-head--center"><p class="eyebrow">The walkthrough</p><h2>{E(v["title"])}</h2><p>{E(v["description"])}</p></div>'
+                     f'<figure class="cs-video-frame"><video controls playsinline preload="none" width="1280" height="720" poster="/assets/video/{E(v["key"])}.webp" '
+                     f'aria-label="{E(v["title"])}"><source src="/assets/video/{E(v["key"])}.mp4" type="video/mp4"></video></figure>'
+                     + (f'<p class="cs-rel-all"><a href="{E(v["channel"])}" target="_blank" rel="noopener" data-gtm-id="case_{gid}_youtube">More episodes on the Marketing Mondays YouTube channel</a></p>' if v.get('channel') else '')
+                     + '</div></section>\n')
+            vnode = {"@type": "VideoObject", "@id": absu(path) + f'#video-{v["key"]}', "name": v['title'], "description": v['description'],
+                     "thumbnailUrl": absu(f'/assets/video/{v["key"]}.webp'), "contentUrl": absu(f'/assets/video/{v["key"]}.mp4'),
+                     "uploadDate": v['upload_date'], "duration": v['duration'], "publisher": {"@id": f"{BASE}/#organization"}, "inLanguage": "en"}
         funnel = funnel_section(c['slug'], cs, native=True)
         if funnel:
             body += funnel
@@ -1336,7 +1361,12 @@ def build_case_pages(manifest):
                  f'<a class="btn btn--ghost" href="{CAL_CASES}" data-gtm-id="case_{gid}_footer_call">Book a walkthrough</a></div></div></section>')
         meta['og_title'] = meta['twitter_title'] = c['h1']
         meta['jsonld'] = []
-        build_native_page(meta, body, schema=case_schema(meta, path, c['h1'], label, c['section'], [sl['file'] for sl in slides]))
+        schema = case_schema(meta, path, c['h1'], label, c['section'], [sl['file'] for sl in slides])
+        if dnode:
+            schema.append(dnode)
+        if vnode:
+            schema.append(vnode)
+        build_native_page(meta, body, schema=schema)
         metas.append(meta)
     return metas
 

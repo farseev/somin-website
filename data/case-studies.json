@@ -421,17 +421,7 @@
    "drive_id": "1LVLpErccC3oCX4GylvqSTRAmF2XLHOpD",
    "size_mb": 2.4,
    "category": "brands",
-   "page": null,
-   "hub": {
-    "order": 24,
-    "section": "brands",
-    "title": "BeMe",
-    "sector": "Food Supplements",
-    "market": "USA",
-    "summary": "How SOMIN analyzed 3,222 ads and posts from BeMe and five rival supplement brands to map audience overlap, dominant content themes, and untapped creative angles.",
-    "cover": "/assets/img/cases/beme-group.webp",
-    "source_tile": "eNYFYAgoYL48FrozGoPZaS"
-   }
+   "page": null
   },
   "tmc-wego-me": {
    "file": "TMC WEGO ME.pdf",
@@ -769,6 +759,22 @@
     "market": "Asia Pacific",
     "summary": "KARL STORZ moved its APAC Meta ads for 11 markets into accounts it owns, and link click-through on lead campaigns rose by a third.",
     "cover": "/assets/img/cases/karl-storz-apac.webp"
+   }
+  },
+  "vaseline-uk": {
+   "file": "VASELINE UK.pdf",
+   "drive_id": "13X3s1o13alzJ9msxHnFrqeHjFeAsQtEA",
+   "size_mb": 0.7,
+   "category": "brands",
+   "page": null,
+   "hub": {
+    "order": 24,
+    "section": "brands",
+    "title": "Vaseline UK",
+    "sector": "Skincare",
+    "market": "UK",
+    "summary": "An independent SOMIN study of 1,361 UK skincare posts: a typical Vaseline post earned 488 interactions, and none of its top 10 posts showed a face.",
+    "cover": "/assets/img/cases/vaseline-uk.webp"
    }
   }
  }
