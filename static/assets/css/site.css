@@ -1204,23 +1204,15 @@ body.dv-open { overflow: hidden; }
 .dv-bar svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 @media (max-width: 600px) { .dv-modal { padding: 0; } .dv-box { border-radius: 0; border-left: 0; border-right: 0; } }
 
-.somin-embed .se-d5 { transition: border-color .25s, box-shadow .25s; }
-.somin-embed .se-d5:hover { border-color: var(--se-mint); }
-.somin-embed button.se-d5-shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #0F1816; line-height: 0; cursor: pointer; }
-.somin-embed .se-d5-shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s, filter .3s; }
-.somin-embed .se-d5-shot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 24, 22, 0) 35%, rgba(15, 24, 22, .55) 100%); pointer-events: none; }
-.somin-embed .se-d5-shot:hover img { transform: scale(1.02); filter: brightness(.92); }
-.somin-embed .se-d5-btn { position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; padding: 16px 26px 16px 18px; border-radius: 999px; background: var(--se-mint); color: var(--se-charcoal); font-family: var(--se-display); font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1; white-space: nowrap; box-shadow: 0 14px 40px -10px rgba(0, 0, 0, .65), 0 0 0 8px rgba(45, 190, 156, .18); transition: background .25s, transform .25s; }
-.somin-embed .se-d5-btn i { width: 30px; height: 30px; border-radius: 50%; background: var(--se-charcoal); display: inline-flex; align-items: center; justify-content: center; }
-.somin-embed .se-d5-btn svg { width: 14px; height: 14px; fill: var(--se-mint); margin-left: 2px; }
-.somin-embed .se-d5-shot:hover .se-d5-btn, .somin-embed .se-d5-shot:focus-visible .se-d5-btn { background: var(--se-white); transform: translate(-50%, -50%) scale(1.04); }
-.somin-embed .se-d5-shot:focus-visible { outline: 2px solid var(--se-mint); outline-offset: -2px; }
-.somin-embed .se-demo-body.se-d5-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; min-height: 0; padding-bottom: 16px; }
-.somin-embed a.se-d5-case { flex-shrink: 0; font-family: var(--se-display); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--se-mint); border: 1px solid rgba(45, 190, 156, .45); border-radius: 999px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background .2s, color .2s; }
-.somin-embed a.se-d5-case:hover, .somin-embed a.se-d5-case:focus-visible { background: var(--se-mint); color: var(--se-charcoal); outline: none; }
-.somin-embed a.se-d5-case svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; }
-.somin-embed [dir="rtl"] a.se-d5-case svg, [dir="rtl"] .somin-embed a.se-d5-case svg { transform: scaleX(-1); }
-@media (max-width: 480px) { .somin-embed .se-demo-body.se-d5-body { flex-direction: column; align-items: flex-start; } .somin-embed .se-d5-btn { font-size: 12px; padding: 12px 18px 12px 12px; } }
+/* Demo button sitting on top of the G2 Winter 2027 card (opens the demo video; the card itself still links to the G2 story) */
+.somin-embed .se-g2-wrap { position: relative; }
+.somin-embed button.se-g2-demo { position: absolute; z-index: 3; top: calc(var(--se-g2-bar, 41px) + 1.2%); right: 2.2%; display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 9px; border: 0; border-radius: 999px; background: var(--se-mint); color: var(--se-charcoal); font-family: var(--se-display); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1; white-space: nowrap; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .55), 0 0 0 6px rgba(45, 190, 156, .22); transition: background .25s, transform .25s, box-shadow .25s; }
+.somin-embed button.se-g2-demo i { width: 26px; height: 26px; border-radius: 50%; background: var(--se-charcoal); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.somin-embed button.se-g2-demo svg { width: 12px; height: 12px; fill: var(--se-mint); margin-left: 2px; }
+.somin-embed button.se-g2-demo:hover, .somin-embed button.se-g2-demo:focus-visible { background: var(--se-white); transform: translateY(-2px); outline: none; box-shadow: 0 16px 36px -10px rgba(0, 0, 0, .6), 0 0 0 6px rgba(45, 190, 156, .35); }
+@media (prefers-reduced-motion: no-preference) { .somin-embed button.se-g2-demo { animation: se-demo-ping 2.8s ease-in-out 1.2s 3; } }
+@keyframes se-demo-ping { 0%, 100% { box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .55), 0 0 0 6px rgba(45, 190, 156, .22); } 50% { box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .55), 0 0 0 12px rgba(45, 190, 156, .08); } }
+@media (max-width: 480px) { .somin-embed button.se-g2-demo { font-size: 10.5px; gap: 7px; padding: 5px 12px 5px 5px; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .55), 0 0 0 4px rgba(45, 190, 156, .22); } .somin-embed button.se-g2-demo i { width: 20px; height: 20px; } .somin-embed button.se-g2-demo svg { width: 9px; height: 9px; } }
 
 /* Case page: language-matched demo video, sits above the episode walkthrough */
 html body .cs-video--demo { padding-bottom: 24px; }
