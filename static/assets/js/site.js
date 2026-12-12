@@ -357,6 +357,109 @@
     }
   }
 
+
+  /* ---------- language-matched demo videos (<video data-demo-video="KEY">, [data-demo-open="KEY"]) ----------
+     One narrated file per language at /assets/video/demo/KEY-<lang>.mp4 (+ .webp poster). The file follows the page
+     language (<html lang>) and switches when it changes, in place or by navigation. */
+  var DEMO_LANGS = ['en', 'zh-hans', 'zh-hant', 'ja', 'ko', 'th', 'vi', 'id', 'ms', 'hi', 'fil', 'es', 'fr', 'de', 'pt', 'ar', 'ru'];
+  var DEMO_UI = { en: ['Close', 'Full screen'], 'zh-hans': ['关闭', '全屏'], 'zh-hant': ['關閉', '全螢幕'], ja: ['閉じる', '全画面'], ko: ['닫기', '전체 화면'],
+    th: ['ปิด', 'เต็มจอ'], vi: ['Đóng', 'Toàn màn hình'], id: ['Tutup', 'Layar penuh'], ms: ['Tutup', 'Skrin penuh'], hi: ['बंद करें', 'फ़ुल स्क्रीन'],
+    fil: ['Isara', 'Full screen'], es: ['Cerrar', 'Pantalla completa'], fr: ['Fermer', 'Plein écran'], de: ['Schließen', 'Vollbild'],
+    pt: ['Fechar', 'Tela cheia'], ar: ['إغلاق', 'ملء الشاشة'], ru: ['Закрыть', 'Во весь экран'] };
+  function demoLang() {
+    var l = (d.documentElement.getAttribute('lang') || 'en').toLowerCase();
+    if (l === 'tl') l = 'fil';
+    if (l.indexOf('zh') === 0) return /hant|tw|hk|mo/.test(l) ? 'zh-hant' : 'zh-hans';
+    if (DEMO_LANGS.indexOf(l) < 0) l = l.split('-')[0];
+    return DEMO_LANGS.indexOf(l) < 0 ? 'en' : l;
+  }
+  function demoSrc(key, lang, ext) { return '/assets/video/demo/' + key + '-' + lang + '.' + ext; }
+  function demoSet(v, key, lang) {
+    if (v.__demoLang === lang) return;
+    var had = v.__demoLang, playing = had && !v.paused, frac = had && v.duration ? v.currentTime / v.duration : 0;
+    v.__demoLang = lang;
+    v.poster = demoSrc(key, lang, 'webp');
+    v.src = demoSrc(key, lang, 'mp4');
+    v.setAttribute('data-lang', lang);
+    if (had) {
+      v.load();
+      if (frac > 0.01) v.addEventListener('loadedmetadata', function once() { v.removeEventListener('loadedmetadata', once); try { v.currentTime = frac * v.duration; } catch (x) {} });
+      if (playing) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    }
+  }
+  function demoWire(v, key, where) {
+    if (v.__demoWired) return; v.__demoWired = true;
+    var marks = {};
+    v.addEventListener('play', function () { if (!marks.play) { marks.play = 1; track('demo_video_play', { cta_text: key, language: v.__demoLang, cta_location: where, funnel_stage: 'consideration' }); } });
+    v.addEventListener('timeupdate', function () {
+      if (!v.duration) return; var f = v.currentTime / v.duration;
+      if (f >= 0.5 && !marks.half) { marks.half = 1; track('demo_video_progress', { cta_text: key, language: v.__demoLang, percent: 50, cta_location: where }); }
+      if (f >= 0.95 && !marks.done) { marks.done = 1; track('demo_video_complete', { cta_text: key, language: v.__demoLang, cta_location: where }); }
+    });
+  }
+  function demoFull(el, v) {
+    var rq = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (rq) { var r = rq.call(el); if (r && r.catch) r.catch(function () { if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }); }
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   // iPhone Safari: only the video element can go full screen
+  }
+  var demoModal = null, demoBack = null;
+  function demoOpen(key, btn) {
+    var lang = demoLang(), ui = DEMO_UI[lang] || DEMO_UI.en;
+    if (!demoModal) {
+      demoModal = d.createElement('div');
+      demoModal.className = 'dv-modal'; demoModal.hidden = true;
+      demoModal.setAttribute('role', 'dialog'); demoModal.setAttribute('aria-modal', 'true');
+      demoModal.innerHTML = '<div class="dv-box"><div class="dv-stage"><video class="dv-video" controls playsinline preload="metadata" width="1920" height="1080"></video></div>' +
+        '<div class="dv-bar"><button type="button" class="dv-full"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span></span></button>' +
+        '<button type="button" class="dv-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span></span></button></div></div>';
+      d.body.appendChild(demoModal);
+      var mv = demoModal.querySelector('video');
+      demoModal.addEventListener('click', function (e) { if (e.target === demoModal) demoClose(); });
+      demoModal.querySelector('.dv-close').addEventListener('click', demoClose);
+      demoModal.querySelector('.dv-full').addEventListener('click', function () {
+        track('demo_video_fullscreen', { cta_text: demoModal.__key, language: mv.__demoLang, cta_location: 'modal' });
+        demoFull(demoModal.querySelector('.dv-stage'), mv);
+      });
+      d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && demoModal && !demoModal.hidden && !(d.fullscreenElement || d.webkitFullscreenElement)) demoClose(); });
+    }
+    var v = demoModal.querySelector('video');
+    demoModal.__key = key;
+    demoModal.setAttribute('aria-label', (btn && (btn.getAttribute('aria-label') || btn.textContent.trim())) || 'Demo video');
+    demoModal.querySelector('.dv-close span').textContent = ui[0];
+    demoModal.querySelector('.dv-full span').textContent = ui[1];
+    demoModal.querySelector('.dv-close').setAttribute('aria-label', ui[0]);
+    v.__demoLang = null; demoSet(v, key, lang); demoWire(v, key, 'modal');
+    demoBack = btn || null;
+    demoModal.hidden = false; d.body.classList.add('dv-open');
+    track('demo_video_open', { cta_text: key, language: lang, cta_id: btn ? btn.getAttribute('data-gtm-id') || '' : '', funnel_stage: 'consideration' });
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+    demoModal.querySelector('.dv-close').focus({ preventScroll: true });
+  }
+  function demoClose() {
+    if (!demoModal || demoModal.hidden) return;
+    var v = demoModal.querySelector('video'); v.pause();
+    demoModal.hidden = true; d.body.classList.remove('dv-open');
+    if (demoBack) demoBack.focus({ preventScroll: true });
+  }
+  function demoSync() {
+    var lang = demoLang();
+    d.querySelectorAll('video[data-demo-video]').forEach(function (v) { var k = v.getAttribute('data-demo-video'); demoSet(v, k, lang); demoWire(v, k, 'inline'); });
+    d.querySelectorAll('img[data-demo-poster]').forEach(function (im) { var s = demoSrc(im.getAttribute('data-demo-poster'), lang, 'webp'); if (im.getAttribute('src') !== s) im.src = s; });
+    if (demoModal && !demoModal.hidden) {
+      var ui = DEMO_UI[lang] || DEMO_UI.en;
+      demoSet(demoModal.querySelector('video'), demoModal.__key, lang);
+      demoModal.querySelector('.dv-close span').textContent = ui[0]; demoModal.querySelector('.dv-full span').textContent = ui[1];
+    }
+  }
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-demo-open]') : null;
+    if (b) { e.preventDefault(); demoOpen(b.getAttribute('data-demo-open'), b); }
+  });
+  if (d.querySelector('[data-demo-video], [data-demo-open], [data-demo-poster]')) {
+    demoSync();
+    if (w.MutationObserver) new MutationObserver(demoSync).observe(d.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
   /* ---------- footer year ---------- */
   d.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });
 })(window, document);
