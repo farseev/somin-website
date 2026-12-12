@@ -1217,3 +1217,26 @@ body.dv-open { overflow: hidden; }
 /* Case page: language-matched demo video, sits above the episode walkthrough */
 html body .cs-video--demo { padding-bottom: 24px; }
 html body .cs-video-note { margin-top: 14px; text-align: center; font-size: 13px; color: rgba(255, 255, 255, .7); }
+
+/* Small phones (≤ 600 / 420 px): keep the hero cards readable and inside the screen */
+@media (max-width: 600px) {
+  .somin-embed .se-g2-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .somin-embed button.se-g2-demo { position: static; order: -1; align-self: stretch; justify-content: center; padding: 12px 18px 12px 12px; font-size: 13px; box-shadow: 0 10px 26px -12px rgba(0, 0, 0, .6); animation: none; }
+  .somin-embed button.se-g2-demo i { width: 26px; height: 26px; }
+  .somin-embed button.se-g2-demo svg { width: 12px; height: 12px; }
+  html body .somin-embed .se-fcq { padding-left: 0; }
+  html body .somin-embed .se-fcq::before { position: static; display: block; font-size: 72px; height: 40px; margin: 0 0 4px; }
+}
+@media (max-width: 420px) {
+  .somin-embed .se-hero-visual .ic-play { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "faces go" "txt txt"; row-gap: 10px; padding: 14px; }
+  .somin-embed .se-hero-visual .ic-play-faces { grid-area: faces; align-self: center; }
+  .somin-embed .se-hero-visual .ic-play-go { grid-area: go; width: 42px; height: 42px; }
+  .somin-embed .se-hero-visual .ic-play-txt { grid-area: txt; }
+  html body .mm-plugin-card--wide { grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; padding: 14px; margin-top: 28px; }
+  html body .mm-plugin-card--wide .mm-plugin-ico { width: 42px; height: 42px; border-radius: 12px; }
+  html body .mm-plugin-card--wide .mm-plugin-ico svg { width: 22px; height: 22px; }
+  html body .mm-plugin-card--wide .mm-plugin-text b { font-size: 16px; }
+  html body .mm-plugin-card--wide .mm-plugin-cta { grid-column: 1 / -1; width: 100%; white-space: normal; text-align: center; }
+  .somin-embed .se-hero-stats { margin-top: 40px; }
+  .somin-embed .se-hero-stat { padding: 16px 0 !important; }
+}
