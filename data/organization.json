@@ -1,5 +1,5 @@
 {
- "_doc": "Single source of truth for who SOMIN is: the builder turns this into the one Organization, SoftwareApplication and founder Person node every page carries (page-level copies with the same @id are replaced by these), the /about/ page and the llms.txt summary. Only facts already published on somin.ai or on the linked profiles. Prices for offers come from data/pricing.json.",
+ "_doc": "Single source of truth for who SOMIN is: the builder turns this into the one Organization, SoftwareApplication and founder Person node every page carries (page-level copies with the same @id are replaced by these), the /about/ page and the llms.txt summary. Only facts already published on somin.ai or on the linked profiles, or confirmed by SOMIN (founding year 2017, a combined group employee record of over 50 employees, Henderson Road address and phone confirmed in December 2026; funding is deliberately not published). Prices for offers come from data/pricing.json.",
  "organization": {
   "name": "SOMIN",
   "legal_name": "Somin Pte. Ltd.",
@@ -11,7 +11,18 @@
   "description": "SOMIN is an AI marketing-intelligence company. Its SOMONITOR platform turns verified listening data on competitor ads, posts and creators into insights, briefs, pre-scored campaign concepts and on-brand content ideas for agencies, brands and creator programs across 11+ markets in APAC, MENA and Europe.",
   "slogan": "Stop guessing what works. Start knowing.",
   "email": "ask@somin.ai",
+  "telephone": "+65 9122 7009",
   "founding_location": "Singapore",
+  "founding_date": "2017",
+  "employees_min": 51,
+  "employees_text": "combined group employee record is over 50 employees",
+  "industry": "Marketing technology (AI marketing intelligence software)",
+  "address": {
+   "street": "221 Henderson Road, #01-05, Henderson Building",
+   "locality": "Singapore",
+   "postal_code": "159557",
+   "country": "SG"
+  },
   "country": "SG",
   "founders": [
    {

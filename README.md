@@ -91,7 +91,7 @@ The preview build is served at `https://<user>.github.io/<repo>/` (all pages `no
 | New page | Copy an existing page file, change `slug`, `title`, `description`. It lands in the sitemap and `llms.txt` automatically. |
 | New blog post | `content/blog/<slug>.html` with `layout: "post"`, `date`, `author`, `topic`, `image` (1600×900 WebP in `static/assets/img/blog/`). |
 | Menu / footer | `site.config.json` → `nav`, `nav_cta`, `footer`. |
-| Redirect an old URL | `site.config.json` → `redirects` (`"/old/": "/new/"`). Generates a noindexed stub with canonical + instant redirect. |
+| Redirect an old URL | `site.config.json` → `redirects` (`"/old/": "/new/"`, an `#anchor` is allowed). Generates a noindexed stub with canonical + instant redirect; each `/<lang>/old/` goes to `/<lang>/new/` when that language copy exists, else to the English target. |
 | Hide a page from search | meta `"robots": "noindex,follow"` (also drops it from the sitemap and `llms.txt`). |
 | Add a case-study PDF | Upload it to the Drive folder, add an entry in `data/case-studies.json` (key = page slug or a short id) with a `hub` block (section, title, sector, market, summary, cover in `static/assets/img/cases/`). It appears on the hub, in the thank-you picks and in `llms.txt`. |
 | Change form / pixel IDs | `static/assets/js/tracking.js` → `CONFIG` block (the builder reads it too). |
