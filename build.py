@@ -559,10 +559,13 @@ def org_node():
     return {"@type": "Organization", "@id": ORG_ID, "name": o['name'], "legalName": o['legal_name'], "alternateName": o['alternate_names'],
             "url": f"{BASE}/", "logo": {"@type": "ImageObject", "url": absu('/assets/img/brand/somin-logo-512.png'), "width": 512, "height": 512},
             "image": absu(SITE['default_og_image']), "description": o['description'], "slogan": o['slogan'], "email": o['email'],
-            "foundingLocation": {"@type": "Place", "name": o['founding_location']},
-            "address": {"@type": "PostalAddress", "addressLocality": o['founding_location'], "addressCountry": o['country']},
+            "foundingLocation": {"@type": "Place", "name": o['founding_location']}, "foundingDate": o['founding_date'],
+            "numberOfEmployees": {"@type": "QuantitativeValue", "minValue": o['employees_min'], "description": f"SOMIN's {o['employees_text']}"}, "telephone": o['telephone'],
+            "address": {"@type": "PostalAddress", "streetAddress": o['address']['street'], "addressLocality": o['address']['locality'],
+                        "postalCode": o['address']['postal_code'], "addressCountry": o['address']['country']},
             "founder": founders, "award": o['awards'], "areaServed": [{"@type": "Country", "name": m} for m in o['markets']],
-            "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": o['email'], "url": CAL_DEFAULT, "availableLanguage": ["English"]},
+            "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "email": o['email'], "url": CAL_DEFAULT, "availableLanguage": ["English"]},
+                             {"@type": "ContactPoint", "contactType": "customer service", "telephone": o['telephone'], "email": o['email'], "areaServed": "Worldwide", "availableLanguage": ["English"]}],
             "knowsAbout": ["AI marketing intelligence", "Competitor ad monitoring", "Audience research", "Campaign planning", "Creative scoring", "Creator marketing", "Agentic AI"],
             "sameAs": _uniq(o['same_as'] + SITE['same_as']),
             "subjectOf": [{"@type": "Article", "name": s['name'], "url": s['url']} for s in o['subject_of']],
@@ -2273,11 +2276,14 @@ def build_about_page(post_metas):
     low = min(p['price'] for p in PRICING['plans'])
     team = [('Prof. Aleks Farseev', 'Co-Founder and CEO, SOMIN')] + [(n, r) for n, (r, _) in TEAM.items()]
     team_html = ''.join(f'<a class="mini mini--light" href="/authors/{author_slug(n)}/"><span>{E(r.replace(", SOMIN", ""))}</span><strong>{E(n)}</strong></a>' for n, r in team)
-    facts = [('Company', f'{o["name"]} ({o["legal_name"]})'), ('Headquarters', o['founding_location']),
+    addr = o['address']
+    facts = [('Company', f'{o["name"]} ({o["legal_name"]})'), ('Industry', o['industry']), ('Founded', f'{o["founding_date"]}, in {o["founding_location"]}'),
+             ('Headquarters', f'{addr["street"]}, {addr["locality"]} {addr["postal_code"]}'), ('Team', 'Combined group employee record of over 50 employees'),
              ('Founders', 'Prof. Aleks Farseev (CEO) and Kirill Lepikhin (CTO)'), ('Platform', 'SOMIN, with the SOMONITOR intelligence engine'),
              ('Markets', ', '.join(o['markets'][:-1]) + ' and ' + o['markets'][-1]), ('Pricing', f'From US${low:,} a month; see the plans'),
-             ('Contact', o['email'])]
-    facts_html = ''.join(f'<div><dt>{E(k)}</dt><dd>' + (f'<a href="/pricing/">{E(v)}</a>' if k == 'Pricing' else f'<a href="mailto:{E(v)}">{E(v)}</a>' if k == 'Contact' else E(v)) + '</dd></div>' for k, v in facts)
+             ('Contact', o['email']), ('Phone', o['telephone']), ('Blog', 'somin.ai/blog')]
+    facts_html = ''.join(f'<div><dt>{E(k)}</dt><dd>' + (f'<a href="/pricing/">{E(v)}</a>' if k == 'Pricing' else f'<a href="mailto:{E(v)}">{E(v)}</a>' if k == 'Contact'
+                         else f'<a href="tel:{E(v.replace(" ", ""))}">{E(v)}</a>' if k == 'Phone' else '<a href="/blog/">somin.ai/blog</a>' if k == 'Blog' else E(v)) + '</dd></div>' for k, v in facts)
     awards = [('Gartner Cool Vendor in Marketing AI', 'https://ddistenfield.medium.com/gsd-labs-company-somin-is-a-gartner-cool-ai-vendor-78da8fcd41ff'),
               ('Google for Startups AI First Programme', 'https://startup.google.com/programs/accelerator/singapore/'),
               ('IMDA SMEs Go Digital Pre-Approved Solution', 'https://smesgodigital.gov.sg/web/solution/20240259/somonitor'),
@@ -2290,11 +2296,16 @@ def build_about_page(post_metas):
     prof = ''.join(f'<li><a href="{E(u)}" target="_blank" rel="noopener">{E(next((v for k, v in labels.items() if k in u), u))}</a></li>' for u in o['same_as'])
     faq = [
         ('What is SOMIN?', o['description']),
-        ('Who founded SOMIN?', 'SOMIN was co-founded by Prof. Aleks Farseev, its CEO and a research professor in digital-marketing AI, and Kirill Lepikhin, its CTO.'),
-        ('Where is SOMIN based?', f'SOMIN ({o["legal_name"]}) is based in Singapore and works with brand, agency and creator teams across 11+ markets in APAC, MENA and Europe.'),
+        ('What is the company name behind somin.ai?', f'The company behind somin.ai is {o["legal_name"]}, a Singapore company that trades as SOMIN.'),
+        ('What industry is SOMIN in?', 'SOMIN is in marketing technology: it makes AI marketing-intelligence software for brands, agencies and creator programmes.'),
+        ('When was SOMIN founded?', f'SOMIN was founded in {o["founding_date"]} in Singapore.'),
+        ('Who founded SOMIN, and who is the CEO?', 'SOMIN was co-founded by Prof. Aleks Farseev, its CEO and a research professor in digital-marketing AI, and Kirill Lepikhin, its CTO.'),
+        ('How many employees does SOMIN have?', 'SOMIN\'s combined group employee record is over 50 employees, working from Singapore and across Asia, Europe and North America.'),
+        ('Where is SOMIN based?', f'SOMIN ({o["legal_name"]}) is headquartered at {addr["street"]}, {addr["locality"]} {addr["postal_code"]}, and works with brand, agency and creator teams across 11+ markets in APAC, MENA and Europe.'),
+        ('Does SOMIN have a blog?', f'Yes. The SOMIN blog at somin.ai/blog publishes {len(post_metas)} articles on AI marketing, competitor research, social listening, marketing calendars and generative engine optimisation, most of them in 17 languages.'),
         ('Is SOMIN the same as SOMONITOR?', 'SOMONITOR is the name of the intelligence engine inside the SOMIN platform (it is also how SOMIN is listed under the IMDA SMEs Go Digital programme). SOMIN is the company and the product.'),
         ('How much does SOMIN cost?', f'Self-serve plans start at US${low:,} a month, with 10% off for annual billing; enterprise plans are custom. See the pricing page for every plan.'),
-        ('How do I contact SOMIN?', f'Book a call with the team through the website, request trial access, or email {o["email"]}.'),
+        ('How do I contact SOMIN customer service?', f'Call {o["telephone"]}, email {o["email"]}, or book a call with the team through the website.'),
     ]
     faq_html = ''.join(f'<details><summary>{E(q)}</summary><p>{E(ans)}</p></details>' for q, ans in faq)
     body = f'''<section class="hero ab-hero"><div class="container">
@@ -2450,10 +2461,26 @@ def write_redirect(src, target):
 def build_redirects():
     for src, dst in CFG['redirects'].items():
         write_redirect(src, dst)
-        # Retired case studies: language URLs follow the English page to the hub.
-        if dst == '/cases-ai-marketing-strategy/':
-            for seg in i18n.SEGS:
-                write_redirect(f'/{seg}{src}', dst)
+        # language URLs (/<lang>/<old>/) are written by build_lang_redirects() once the language pages exist
+
+
+def build_lang_redirects():
+    """Language copies of redirected URLs (/<lang>/<old>/): Google still crawls them from the old language sitemaps and links.
+    Each goes to the same language version of the target when one exists, else to the English target. Runs after the
+    language build so it only fills URLs that no page took; it never overwrites a page."""
+    n = 0
+    for src, dst in CFG['redirects'].items():
+        if not (src.startswith('/') and dst.startswith('/')) or '?' in dst or src.split('/')[1] in i18n.SEGS:
+            continue
+        path, _, frag = dst.partition('#')
+        for seg in sorted(i18n.SEGS):
+            out = OUT / seg / src.strip('/') / 'index.html'
+            if out.exists():
+                continue
+            local = (f'/{seg}{path}' if (OUT / seg / path.strip('/') / 'index.html').exists() else path) + (f'#{frag}' if frag else '')
+            write_redirect(f'/{seg}{src}', local)
+            n += 1
+    return n
 
 
 # ------------------------------------------------------------------ SEO / AEO / GEO files
@@ -2492,7 +2519,7 @@ def build_llms(pages, posts, manifest=None, localized=()):
         return f'- [{m["title"].split(" | ")[0]}]({absu(url_for(m["slug"]))}): {m.get("description") or ""}'
     home = next((m for m in pages if m['slug'] == ''), None)
     parts = [f'# SOMIN', '', f'> {SITE["description"]}', '',
-             'SOMIN (somin.ai, legal name Somin Pte. Ltd., Singapore) is an agentic AI marketing-intelligence platform. Its SOMONITOR engine reads competitor ads, posts and creators plus live audience conversation, finds category whitespace, and produces pre-scored propositions, briefs and on-brand creative concepts for brands, agencies and creator programmes across 11+ markets in APAC, MENA and Europe. Recognised as a Gartner Cool Vendor in Marketing AI and a Zapier agentic-AI partner.', '',
+             f'SOMIN (somin.ai, legal name {ORG["organization"]["legal_name"]}, founded {ORG["organization"]["founding_date"]} in Singapore; combined group employee record over 50 employees) is an agentic AI marketing-intelligence platform. Its SOMONITOR engine reads competitor ads, posts and creators plus live audience conversation, finds category whitespace, and produces pre-scored propositions, briefs and on-brand creative concepts for brands, agencies and creator programmes across 11+ markets in APAC, MENA and Europe. Recognised as a Gartner Cool Vendor in Marketing AI and a Zapier agentic-AI partner.', '',
              'How SOMIN works: one loop in five steps, run by AI agents on verified category data. Listen (what happened?), Decode (who is winning, and how?), Decide (what do we say?), Make (what does it look like?) and Ship (when does it go out?). Every idea answers four questions: who are we talking to (persona), what is bugging them (tension), why does that happen (angle) and what is the one line that says it (story). Every number traces back to a SOMIN post, study or ID.', '',
              'Third-party ratings: ' + '; '.join(f'{p["rating"]:.1f}/5 on {p["name"]} ({p["url"]})' for p in REVIEWS['platforms'].values() if p.get('rating')) + '.', '',
              f'Free tool: the Marketing Mondays plugin for Claude ({BASE}/marketing-mondays-plugin/) packs 8 main skills (26 in all) and the SOMIN connector (MCP server {PLUGIN["mcp"]}) so Claude can run that loop on a team\'s own SOMIN data.', '',
@@ -2533,7 +2560,9 @@ def build_llms(pages, posts, manifest=None, localized=()):
                   f'Legal documents are English only. Language home pages and sitemaps:']
         parts += [f'- {native} ({code}): {BASE}/{seg}/ · sitemap {BASE}/sitemap-{seg}.xml' for code, seg, hl, ogl, native, d in i18n.LANGS]
     parts += ['', '## Company & legal', f'- [About SOMIN]({BASE}/about/)', f'- [Our Vision]({BASE}/vision/)', f'- [Privacy Policy]({BASE}/privacy-policy/)', f'- [SaaS Agreement]({BASE}/saas-terms-general/)',
-              '', '## Contact', f'- Book a call: {CAL_DEFAULT}', f'- Try SOMIN: {BASE}/try-somin/', f'- Free Claude plugin: {BASE}/marketing-mondays-plugin/', '- Platform login: https://cloud.somin.ai/auth/signin', '']
+              '', '## Contact', f'- Email: {ORG["organization"]["email"]}', f'- Phone (customer service): {ORG["organization"]["telephone"]}',
+              f'- Address: {ORG["organization"]["address"]["street"]}, {ORG["organization"]["address"]["locality"]} {ORG["organization"]["address"]["postal_code"]}',
+              f'- Blog: {BASE}/blog/', f'- Book a call: {CAL_DEFAULT}', f'- Try SOMIN: {BASE}/try-somin/', f'- Free Claude plugin: {BASE}/marketing-mondays-plugin/', '- Platform login: https://cloud.somin.ai/auth/signin', '']
     (OUT / 'llms.txt').write_text('\n'.join(parts), encoding='utf-8')
     # llms-full.txt: plain-text bodies of the blog for answer engines
     full = ['# SOMIN — full text of articles', '']
@@ -2594,6 +2623,7 @@ def main():
     # every indexable page (legal pages excepted) gets its own static copy in 16 languages, with hreflang everywhere
     redirected = set(CFG.get('redirects', {}))           # a URL that redirects is not a page: keep it out of sitemaps and language copies
     rows, localized = i18n.build(OUT, BASE, [(p, PAGE_DATES.get(p) or lm, pr) for p, lm, pr in SITEMAP if p not in redirected])
+    build_lang_redirects()
     # Insight Chain game content (loaded at run time): one translated copy of every case file per language
     sys.path.insert(0, str(ROOT / 'scripts'))
     import game_i18n
