@@ -19,7 +19,7 @@ reachable. Only --live sends real hits (that is its purpose): expect test events
 tracking.js loads tags only on somin.ai (CONFIG.production_hosts), so with --base http://localhost:8000 open
 pages with ?debug_tracking=1; the default (https://somin.ai served from ./_site) needs nothing.
 """
-import argparse, asyncio, json, re, sys, time, urllib.parse
+import argparse, asyncio, json, os, re, sys, time, urllib.parse
 from pathlib import Path
 from playwright.async_api import async_playwright
 
@@ -45,6 +45,17 @@ HIT_HOSTS = ['www.google-analytics.com', '*.google-analytics.com', 'analytics.go
              '*.doubleclick.net', 'www.googleadservices.com', 'www.google.*', 'www.facebook.com',   # www.google.<cc>/ads/ga-audiences
              'px.ads.linkedin.com', 'px4.ads.linkedin.com', 'www.linkedin.com', 'p.adsymptotic.com', '*.clarity.ms']
 HIT_HOST_RULES = ', '.join(f'MAP {h} ~NOTFOUND' for h in HIT_HOSTS) + ', EXCLUDE www.clarity.ms'
+def hit_block_args():
+    """Chromium flags that make the hit hosts unreachable. Behind an HTTP(S) proxy (CI runners, cloud sandboxes) the proxy
+    resolves host names, so --host-resolver-rules alone does nothing: the hit hosts are then also put on the proxy bypass
+    list, which makes Chromium resolve them itself and fail."""
+    flags = [f'--host-resolver-rules={HIT_HOST_RULES}']
+    proxy = next((os.environ[k] for k in ('HTTPS_PROXY', 'https_proxy', 'HTTP_PROXY', 'http_proxy') if os.environ.get(k)), '')
+    if proxy:
+        flags += [f'--proxy-server={proxy}', '--proxy-bypass-list=' + ';'.join(h for h in HIT_HOSTS)]
+    return flags
+
+
 LEAK_PROBES = ['https://www.google-analytics.com/g/collect?v=2', 'https://region1.google-analytics.com/g/collect?v=2',
                'https://www.facebook.com/tr/', 'https://px.ads.linkedin.com/collect', 'https://k.clarity.ms/collect',
                'https://www.google.de/ads/ga-audiences', 'https://stats.g.doubleclick.net/g/collect']
@@ -210,7 +221,7 @@ async def simulate_typeform_submit(page, rid):
 
 async def main():
     async with async_playwright() as p:
-        browser = await p.chromium.launch(args=['--no-sandbox'] + ([] if args.live else [f'--host-resolver-rules={HIT_HOST_RULES}']))
+        browser = await p.chromium.launch(args=['--no-sandbox'] + ([] if args.live else hit_block_args()))
         if not args.live:
             # no route() on this context: what the browser itself can reach is what a leaked hit could reach
             probe = await (await browser.new_context()).new_page()
