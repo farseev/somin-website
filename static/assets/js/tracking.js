@@ -67,7 +67,9 @@
       "first_touch_days": 90
     },
     "consent": { "respect_gpc": false, "default": null },
-    "debug_param": "debug_tracking"
+    "debug_param": "debug_tracking",
+    "engaged_time": { "seconds": 30, "event": "engaged_30s" },
+    "_engaged_time_doc": "Fires the event once per page view when the page has been visible (tab in front) for this many seconds in total. Hidden-tab time does not count. GA4 segment or comparison 'sessions with engaged_30s' = quality visits. Set seconds to 0 to switch it off."
   }/*CONFIG_END*/;
   /* ======================================================================================= */
 
@@ -479,6 +481,33 @@
     }
   }, true);
 
+  /* ---------------- visible time on page ---------------- */
+  // One event per page view once the page has been visible for CONFIG.engaged_time.seconds in total.
+  function engagedTime() {
+    var cfg = CONFIG.engaged_time || {};
+    var need = (cfg.seconds || 0) * 1000;
+    if (!need) return;
+    var seen = 0, since = d.visibilityState === 'visible' ? Date.now() : 0, timer = 0;
+    function check() {
+      clearTimeout(timer);
+      var now = Date.now(), total = seen + (since ? now - since : 0);
+      if (total >= need) {
+        d.removeEventListener('visibilitychange', onVis);
+        track(cfg.event || 'engaged_time', { funnel_stage: 'engagement', engaged_seconds: cfg.seconds, page_type: page.page_type || '' });
+        return;
+      }
+      if (since) timer = setTimeout(check, need - total + 50);
+    }
+    function onVis() {
+      if (d.visibilityState === 'visible') { if (!since) since = Date.now(); }
+      else if (since) { seen += Date.now() - since; since = 0; }
+      check();
+    }
+    d.addEventListener('visibilitychange', onVis);
+    check();
+  }
+  api._engagedTime = engagedTime;
+
   /* ---------------- thank-you pages ---------------- */
   function thankYou() {
     if (page.page_type !== 'thank_you') return;
@@ -490,6 +519,7 @@
   onReady(function () {
     mountInlineForms();
     thankYou();
+    engagedTime();
     var auto = qs.get('open');
     if (auto && CONFIG.lead_forms[auto]) openLeadForm(auto, null);
   });

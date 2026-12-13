@@ -501,6 +501,23 @@ async def main():
         record('GA4 login_click', 'login_click' in names, ','.join(sorted(set(n for n in names if n))))
         await ctx.close()
 
+        # visible time on page: shorten the threshold to 1 s, then check the event fires once and only while visible
+        print('\n[6b] Visible time on page (engaged_30s)')
+        hits = Hits(); ctx = await new_context(browser, hits); page = await ctx.new_page()
+        await page.goto(BASE + '/about/', wait_until='load')
+        cfg = await page.evaluate("sominTracking.config.engaged_time")
+        record('CONFIG.engaged_time is 30 s / engaged_30s', cfg == {'seconds': 30, 'event': 'engaged_30s'}, json.dumps(cfg))
+        await page.evaluate("sominTracking.config.engaged_time.seconds = 1; sominTracking._engagedTime()")
+        await page.wait_for_timeout(1800)
+        ev = [e for e in somin_events(await dl(page)) if e.get('event_name') == 'engaged_30s']
+        record('engaged_30s pushed once after the visible time', len(ev) == 1 and ev[0].get('funnel_stage') == 'engagement', json.dumps(ev[:1]))
+        await page.wait_for_timeout(1500)
+        ev = [e for e in somin_events(await dl(page)) if e.get('event_name') == 'engaged_30s']
+        record('engaged_30s not repeated on the same page view', len(ev) == 1, f'{len(ev)}x')
+        ok = await ga4_wait(hits, ['engaged_30s'])
+        record('GA4 engaged_30s (forwarded by the GTM somin_event tag)', ok, ','.join(sorted(set(e.get('en') or '' for e in hits.ga4_events()))))
+        await ctx.close()
+
         # ---------------------------------------------------------------- 7. crawl every page for JS errors + single GTM
         print('\n[7] Crawl all pages (JS errors, one GTM container, tracking.js present)')
         # sitemap.xml is an index of one sitemap per language: crawl every English page plus the home page of each language
