@@ -183,6 +183,9 @@ as an attachment without an interstitial, and replacing a PDF in Drive needs no 
 * Key interactions (call clicks, form opens and submits, downloads, logins, replay plays) also reach the Meta pixel as
   custom events with `event_id` (GTM v51 tag "Facebook - somin key events (custom)").
 * Debug: add `?debug_tracking=1` to any URL to log every event in the console; `?tracking=off` disables all tags.
+* Tags load only on somin.ai (`CONFIG.production_hosts`): `localhost` and the `<user>.github.io` preview send nothing unless the
+  URL carries `?debug_tracking=1`. The tracking test blocks the hit-collecting hosts in its browser, so local runs leave no
+  test events in GA4, Meta or LinkedIn; `--live` does send real hits.
 
 Test result at hand-over: **76 / 76 checks passed** locally (GTM container v51; each lead conversion fires exactly once;
 case-study PDFs and the Claude plugin download automatically after their forms; replays load and switch). Report:
