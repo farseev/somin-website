@@ -98,6 +98,7 @@ Meta `cta_click`, LinkedIn conversion 20526804) — the builder puts `data-gtm-i
 | `login_click` / `platform_click` | Links to cloud.somin.ai | `link_url` |
 | `partner_click` | Strategic-partner logo links (home plate, Vision cards) and the Vision page's redemptive-marketing links (Forbes essay, faithdriven.sg, orthodox.sg) | `link_url`, `cta_text` (partner name on the home plate) |
 | `email_click` / `phone_click` | mailto: / tel: | — |
+| `engaged_30s` | The page has been visible (tab in front) for 30 seconds in total, once per page view; hidden-tab time does not count (tracking.js `engagedTime`, `CONFIG.engaged_time`). Use it in GA4 for quality traffic: a segment or comparison of sessions with this event leaves out bounces and zero-second bots. Live from 13 Dec 2026, so older data has no such event | `engaged_seconds` = 30, `page_type`, `funnel_stage` = engagement |
 | `article_read_50` / `article_read_90` | Blog article depth (page path identifies the post) | — |
 | `blog_filter` / `blog_search` / `share` | Blog index and article tools | `cta_text` = topic / query / share channel |
 | `pricing_plan_select` | "Select" under a plan in the /pricing/ table (jumps to the calculator) | `cta_id` = `pricing_select_<plan>` |
