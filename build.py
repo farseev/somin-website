@@ -1251,6 +1251,14 @@ def build_case_pages(manifest):
             return (f'<figure class="{cls}"><img src="{E(sl["file"])}" alt="{E(sl["alt"])}" loading="{"eager" if eager else "lazy"}" decoding="async">'
                     f'{f"<figcaption>{E(sl[chr(99)+chr(97)+chr(112)+chr(116)+chr(105)+chr(111)+chr(110)])}</figcaption>" if sl.get("caption") else ""}</figure>')
         hero_fig = fig(slides[0], 'cs-panel', True) if slides else ''
+        # optional: who decided and who executed (e.g. SOMIN for strategy, Claude plugins for implementation)
+        ag = c.get('agentic')
+        agentic = ''
+        if ag:
+            roles = ''.join(f'<div class="tile"><h3>{E(r["title"])}</h3><p>{E(r["body"])}</p></div>' for r in ag['roles'])
+            agentic = (f'<section class="sec sec--dark cs-agentic"><div class="container"><div class="sec-head sec-head--center">'
+                       f'<p class="eyebrow">{E(ag["eyebrow"])}</p><h2>{E(ag["title"])}</h2><p>{E(ag["body"])}</p></div>'
+                       f'<div class="card-grid">{roles}</div></div></section>\n\n')
         body = f'''<section class="hero cs-hero"><div class="container hero-split">
   <div>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/cases-ai-marketing-strategy/#{SECTION_LABEL[c['section']][1]}">Case studies</a></li><li aria-current="page">{E(cs)}</li></ol></nav>
@@ -1280,7 +1288,7 @@ def build_case_pages(manifest):
   </div>
 </div></section>
 
-<section class="sec sec--mist"><div class="container">
+{agentic}<section class="sec sec--mist"><div class="container">
   <div class="sec-head sec-head--center">
     <p class="eyebrow eyebrow--ink">Key findings</p>
     <h2>{E(c.get('findings_title') or f'Three findings from the {cs} data')}</h2>

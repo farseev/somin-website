@@ -42,6 +42,21 @@
       "Used SOMIN personas and concepts as starting points, finished with real product imagery, brand elements and regulatory review."
     ]
   },
+  "agentic": {
+    "eyebrow": "Agentic implementation",
+    "title": "SOMIN was the brain and Claude the hand for KARL STORZ",
+    "body": "The agentic implementation was done with Claude plugins, with a clear split between deciding what to do and doing it.",
+    "roles": [
+      {
+        "title": "The brain: SOMIN",
+        "body": "SOMIN led strategy and ideation, using competitor and audience data to find open angles, shape personas and generate creative concepts."
+      },
+      {
+        "title": "The hand: Claude",
+        "body": "Claude handled the implementation. Its plugins took SOMIN's strategy and ideas and put them into practice."
+      }
+    ]
+  },
   "findings_title": "KARL STORZ click-through by lead offer, 2025 against 2026",
   "findings": [
     {
@@ -90,6 +105,10 @@
     {
       "q": "What does the 15-day creative cycle involve?",
       "a": "Read competitor activity in the market, find the open angle and the audience to target, draft concepts from personas and whitespace, build and review the ads with real assets, then launch in the owned account and report back."
+    },
+    {
+      "q": "How did SOMIN and Claude work together?",
+      "a": "SOMIN was the brain, leading strategy and ideation. Claude was the hand, doing the agentic implementation through Claude plugins. Concepts were still finished with real product imagery, brand elements and regulatory review."
     },
     {
       "q": "Where does the competitor data come from?",

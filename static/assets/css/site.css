@@ -829,6 +829,10 @@ html body .cs-gallery { display: grid; gap: 18px; }
 html body .cs-shot { margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--paper-line); background: #fff; box-shadow: 0 24px 50px -36px rgba(9,18,16,.5); }
 html body .cs-shot img { display: block; width: 100%; height: auto; }
 html body .cs-shot figcaption { padding: 10px 14px; font-family: var(--display); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--teal-600); border-top: 1px solid var(--paper-line); }
+html body .cs-agentic .card-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+html body .cs-agentic .tile { color: var(--text); }
+html body .cs-agentic .sec-head h2 { color: #fff; }
+html body .cs-agentic .sec-head p { color: rgba(255,255,255,.78); }
 html body .cs-quote { text-align: center; background: radial-gradient(800px 360px at 50% 120%, rgba(45,191,156,.18), transparent 65%), #16201F; }
 html body .cs-quote blockquote { margin: 0 auto; max-width: 30ch; font-family: var(--display); font-weight: 900; font-size: clamp(26px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -.01em; color: #fff; }
 html body .cs-quote p { margin: 18px 0 0; font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); }
