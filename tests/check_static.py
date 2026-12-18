@@ -54,7 +54,7 @@ for f in pages:
         (warnings if rel.startswith('/c5584') else problems).append(f'{rel}: {h1} <h1> elements')
     if t.count('googletagmanager.com/gtm.js') > 0:
         problems.append(f'{rel}: inline GTM snippet found (should only come from tracking.js)')
-    if t.count('/assets/js/tracking.js') != 1:
+    if t.count('/assets/js/tracking.js') != 1 and not rel.startswith('/mastercard/'):  # private client pages carry no tracking
         problems.append(f'{rel}: tracking.js included {t.count("/assets/js/tracking.js")} times')
     for bad in ('leadpages', 'lpcontent', 'htmlpub', 'data-leadbox', 'center.io', 'lp-button-react'):
         if bad in t.lower():
