@@ -450,6 +450,14 @@
      {
       "label": "SaaS Agreement (UK)",
       "href": "/uk_saas-terms-advanced/"
+     },
+     {
+      "label": "Enterprise SaaS Terms",
+      "href": "/enterprise-saas-terms/"
+     },
+     {
+      "label": "Data Processing Addendum",
+      "href": "/dpa/"
      }
     ]
    }
