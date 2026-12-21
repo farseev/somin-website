@@ -9,12 +9,12 @@
  "title": "Data Processing Addendum (DPA) | SOMIN",
  "h1": "SOMIN Data Processing Addendum",
  "description": "How SOMIN processes customer personal data as a processor: PDPA and GDPR, EU Standard Contractual Clauses, security measures and sub-processors.",
- "updated": "21 Dec 2026",
+ "updated": "02 Sep 2026",
  "og_title": "SOMIN Data Processing Addendum",
  "og_description": "How SOMIN processes customer personal data as a processor: PDPA and GDPR, EU Standard Contractual Clauses, security measures and sub-processors."
 }
 -->
-<div class="doc-intro"><p>Version 1.0 · Effective 21 December 2026 · SOMIN PTE. LTD. (UEN 201721105K), 221 Henderson Road, #01-05 Henderson Building, Singapore 159557</p><p>This Data Processing Addendum (the "DPA") forms part of the agreement between SOMIN PTE. LTD. ("SOMIN") and the customer (the "Customer") under the SOMIN Enterprise SaaS Terms at <a href="/enterprise-saas-terms/">somin.ai/enterprise-saas-terms</a>, or any other agreement that refers to it (the "Agreement"). It applies when SOMIN processes personal data on the Customer's behalf.</p></div>
+<div class="doc-intro"><p>Version 1.0 · Effective 2 September 2026 · SOMIN PTE. LTD. (UEN 201721105K), 221 Henderson Road, #01-05 Henderson Building, Singapore 159557</p><p>This Data Processing Addendum (the "DPA") forms part of the agreement between SOMIN PTE. LTD. ("SOMIN") and the customer (the "Customer") under the SOMIN Enterprise SaaS Terms at <a href="/enterprise-saas-terms/">somin.ai/enterprise-saas-terms</a>, or any other agreement that refers to it (the "Agreement"). It applies when SOMIN processes personal data on the Customer's behalf.</p></div>
 <div class="doc-body"><h2>1. Definitions and roles</h2>
 <ol>
 <li><b>Data Protection Law</b> means all laws on personal data that apply to the processing, including the Singapore Personal Data Protection Act 2012 (PDPA) and, where applicable, the EU General Data Protection Regulation 2016/679 (GDPR) and the UK GDPR.</li>
@@ -49,14 +49,14 @@
 
 <h2>5. Data location and international transfers</h2>
 <ol>
-<li>SOMIN hosts the Platform and stores Customer Personal Data on Google Cloud in Singapore.</li>
+<li>SOMIN hosts the Platform and stores Customer Personal Data on Google Cloud in Singapore. Inputs to content-generation features are processed by the AI sub-processors listed in Annex 3, some of which are outside Singapore.</li>
 <li>Where the GDPR or the UK GDPR applies and Customer Personal Data is transferred to Singapore or another country without an adequacy decision, the parties agree that the EU Standard Contractual Clauses adopted by Commission Implementing Decision (EU) 2021/914, Module Two (controller to processor), are incorporated into this DPA by reference, with the Customer as data exporter and SOMIN as data importer. For those Clauses: Clause 7 (docking) applies; Clause 9 option 2 (general authorisation) applies with the notice period in Section 4.2; the optional wording in Clause 11 does not apply; Clauses 17 and 18 refer to the law and courts of Ireland; and Annexes I and II are completed by Annexes 1 and 2 of this DPA. For transfers subject to the UK GDPR, the UK International Data Transfer Addendum to those Clauses applies.</li>
 <li>Where Data Protection Law requires, SOMIN will make sure that onward transfers to sub-processors are covered by an appropriate transfer mechanism.</li>
 </ol>
 
 <h2>6. Personal data breaches</h2>
 <ol>
-<li>SOMIN will notify the Customer without undue delay, and in any case within 48 hours, after becoming aware of a personal data breach affecting Customer Personal Data.</li>
+<li>SOMIN will notify the Customer without undue delay, and in any case within 72 hours, after becoming aware of a personal data breach affecting Customer Personal Data.</li>
 <li>The notice will describe, as far as known, the nature of the breach, the data and data subjects affected, likely consequences and the measures taken or proposed. SOMIN will update the Customer as more becomes known and will take reasonable steps to contain the breach.</li>
 </ol>
 
@@ -68,8 +68,8 @@
 
 <h2>8. Return and deletion</h2>
 <ol>
-<li>During the term and for 30 days after it ends, the Customer may export its Customer Data.</li>
-<li>Within 30 days after that period, SOMIN will delete Customer Personal Data from the Platform. Backups are overwritten in the normal backup cycle. SOMIN will confirm deletion in writing on request.</li>
+<li>During the term, the Customer may export its Customer Data.</li>
+<li>Within 30 days after the term ends, SOMIN will delete Customer Personal Data from the Platform. Backups are overwritten in the normal backup cycle. SOMIN will confirm deletion in writing on request.</li>
 <li>SOMIN may keep Customer Personal Data where the law requires it, and will keep it confidential and process it only for that purpose.</li>
 </ol>
 
@@ -107,7 +107,10 @@
 <h2>Annex 3: Authorised sub-processors</h2>
 <table>
 <tr><th>Sub-processor</th><th>Purpose</th><th>Location</th></tr>
-<tr><td>Google Cloud (Google LLC and its affiliates)</td><td>Hosting, storage, backups, logging and AI model processing for the Platform</td><td>Singapore</td></tr>
+<tr><td>Google Cloud (Google LLC and its affiliates)</td><td>Hosting of the Platform's database, search index and file storage; backups and logging</td><td>Singapore</td></tr>
+<tr><td>OpenAI (OpenAI API)</td><td>AI generation of insights and studies, and image generation. Receives only the inputs needed for each generation, such as prompts, relevant study content and reference images</td><td>United States</td></tr>
+<tr><td>Google Cloud Vertex AI (Google LLC and its affiliates)</td><td>AI video generation. Receives only the prompt and reference image for each generation</td><td>Google Cloud regions</td></tr>
 <tr><td>Google Workspace (Google LLC and its affiliates)</td><td>Email and documents used for support and onboarding communications</td><td>Global</td></tr>
 </table>
+<p>Data sent to these AI providers is not used to train their models. Features that only read data from the Platform are processed within SOMIN's own infrastructure on Google Cloud.</p>
 <p>The Customer's own AI assistant, through which its users connect to the SOMIN MCP connector, is chosen and contracted by the Customer and is not a SOMIN sub-processor.</p></div>
