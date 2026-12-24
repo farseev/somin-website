@@ -372,7 +372,9 @@
      (a pick in any language menu is saved as somin_hero_lang and always wins), never for crawlers.
      Browser language first; if that is English or unsupported, the country from a geo-IP lookup
      (get.geojs.io, cached per browser). ?lang=en keeps English and remembers it. */
-  (function autoLang() {
+  /* Anything that must wait for the language decision (holiday-2026.js) listens for 'somin:lang' or reads sominLangSettled. */
+  function langSettled() { w.sominLangSettled = true; try { d.dispatchEvent(new Event('somin:lang')); } catch (x) {} }
+  var langPending = (function autoLang() {
     var html = d.documentElement;
     if ((html.getAttribute('lang') || 'en').toLowerCase() !== 'en') return;
     var saved = null; try { saved = localStorage.getItem('somin_hero_lang'); } catch (x) {}
@@ -388,14 +390,17 @@
       SA: 'ar', AE: 'ar', EG: 'ar', QA: 'ar', KW: 'ar', BH: 'ar', OM: 'ar', JO: 'ar', IQ: 'ar', DZ: 'ar', MA: 'ar', TN: 'ar', LB: 'ar', LY: 'ar',
       RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru' };
     var started = Date.now();
-    function go(code, source) {
-      if (!code || code === 'en') return;
+    function go(code, source) {   // true when the visitor is being sent to another page
+      if (!code || code === 'en' || w.sominHolidayUp) return false;
       var a = d.querySelector('.lang-switch a[lang="' + code + '"]');
-      if (!a || a.getAttribute('aria-current')) return;
+      if (!a || a.getAttribute('aria-current')) return false;
       var tp = a.pathname || '';
-      if (tp.slice(tp.indexOf('/', 1)) !== w.location.pathname) return;   // only the same page in that language, never a different page
+      if (tp.slice(tp.indexOf('/', 1)) !== w.location.pathname) return false;   // only the same page in that language, never a different page
       track('language_auto', { language: code, source: source });
+      w.sominLangRedirect = true;
+      if (html.classList.contains('hi-on')) { try { sessionStorage.setItem('somin_lang_go', '1'); } catch (x) {} }   // the intro plays on the page we land on
       w.location.replace(a.href + w.location.search + w.location.hash);
+      return true;
     }
     var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
     var first = (langs[0] || '').toLowerCase(), b = BROWSER[first] || BROWSER[first.split('-')[0]];
@@ -409,12 +414,15 @@
       .then(function (r) { return r.ok ? r.text() : ''; })
       .then(function (t) {
         var c = (t || '').trim().toUpperCase();
-        if (!/^[A-Z]{2}$/.test(c)) return;
+        if (!/^[A-Z]{2}$/.test(c)) return false;
         try { localStorage.setItem('somin_geo_country', c); } catch (x) {}
-        if (Date.now() - started < 4000 && (w.scrollY || 0) < 400) go(COUNTRY[c], 'country');   // never yank a page someone is already reading
+        return Date.now() - started < 4000 && (w.scrollY || 0) < 400 && go(COUNTRY[c], 'country');   // never yank a page someone is already reading
       })
-      .catch(function () {});
+      .catch(function () { return false; })
+      .then(function (left) { if (!left) langSettled(); });
+    return true;
   })();
+  if (!langPending) langSettled();
 
   /* ---------- language-matched demo videos (<video data-demo-video="KEY">, [data-demo-open="KEY"]) ----------
      One narrated file per language at /assets/video/demo/KEY-<lang>.mp4 (+ .webp poster). The file follows the page

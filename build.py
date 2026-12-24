@@ -663,6 +663,34 @@ def breadcrumbs(trail):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": absu(u)} for i, (n, u) in enumerate(trail)]}
 
 
+HOLIDAY_LAST_BUILD = '2027-01-03'   # builds after this date leave the Christmas intro out altogether
+
+
+def holiday_gate():
+    """Temporary Christmas / New Year 2026 intro on the home pages (all languages).
+    The gate runs before first paint: inside the campaign (visitor's own clock, until the end of 2 January 2027 wherever they
+    are) it covers the page and loads holiday-2026.css/.js; outside it, for crawlers, internal navigation, deep links and
+    visitors who already saw it in this session it does nothing. ?holiday=1 forces it (preview), ?holiday=0 turns it off.
+    If the script cannot start within 6 s the cover is lifted. Remove this function, the two holiday-2026 files, /assets/video/holiday/ and
+    the sominHoliday line in content/pages/index.html once the campaign is over."""
+    if TODAY > HOLIDAY_LAST_BUILD:
+        return ''
+    js = r"""(function(w,d,h){try{var q=location.search,n=new Date(),g=sessionStorage.getItem('somin_lang_go'),f=/[?&]holiday=1\b/.test(q);
+sessionStorage.removeItem('somin_lang_go');
+if(/[?&](holiday|intro)=0\b/.test(q))return;
+if(!f){if(n<new Date(2026,11,23)||n>=new Date(2027,0,3))return;w.sominHoliday=1;
+if(navigator.webdriver||/bot|crawl|spider|slurp|preview|lighthouse|headless|inspection|facebookexternalhit|embedly|whatsapp|telegram|discord|slack|pinterest|quora|vkshare|w3c/i.test(navigator.userAgent||''))return;
+if(/[?&]intro=1\b/.test(q)||location.hash.length>1||sessionStorage.getItem('somin_xmas_seen'))return;
+if(d.referrer&&new URL(d.referrer).host===location.host&&!g)return}
+w.sominHoliday=1;h.classList.add('hi-on');
+var l=d.createElement('link');l.rel='stylesheet';l.href='@CSS@';d.head.appendChild(l);
+var s=d.createElement('script');s.src='@JS@';d.head.appendChild(s);
+setTimeout(function(){if(!w.sominHolidayUp)h.classList.remove('hi-on')},6000)}catch(e){h.classList.remove('hi-on')}})(window,document,document.documentElement);"""
+    js = js.replace('@CSS@', f'/assets/css/holiday-2026.css?v={BUILD_ID}').replace('@JS@', f'/assets/js/holiday-2026.js?v={BUILD_ID}').replace('\n', '')
+    return ('\n<style>.hi-on,.hi-on body{overflow:hidden}.hi-on body::before{content:"";position:fixed;inset:0;z-index:10005;background:#16201F}</style>'
+            f'\n<script>{js}</script>')
+
+
 def page(meta, body, path, extra_head=''):
     """Wrap a page body in the full HTML document."""
     title = meta.get('seo_title') or meta.get('title') or 'SOMIN'
@@ -752,6 +780,8 @@ def page(meta, body, path, extra_head=''):
     if meta.get('lead_type'):
         attrs += f' data-lead-type="{E(meta["lead_type"])}"'
     noscript = ''
+    if meta.get('type') == 'home':
+        extra_head += holiday_gate()
     head = '\n'.join(tags) + extra_head
     return f'''<!doctype html>
 <html lang="{E(lang)}"{attrs}>

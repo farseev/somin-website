@@ -3169,6 +3169,7 @@ html.ic-locked .somin-embed .ic-play{view-transition-name:none;}
         var q = location.search;
         if (/[?&]intro=0\b/.test(q)) return false;
         if (/[?&]intro=1\b/.test(q)) return true;
+        if (window.sominHoliday) return false;   /* Christmas intro is running (until 2 Jan 2027): one gate is enough */
         if (navigator.webdriver) return false;
         if (/bot|crawl|spider|slurp|preview|lighthouse|headless|inspection|facebookexternalhit|embedly|whatsapp|telegram|discord|slack|pinterest|quora|vkshare|w3c/i.test(navigator.userAgent || '')) return false;
         if (location.hash && location.hash.length > 1) return false;

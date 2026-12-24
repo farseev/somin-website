@@ -71,6 +71,10 @@ Meta `cta_click`, LinkedIn conversion 20526804) — the builder puts `data-gtm-i
 | `demo_video_open` | **See 5 min demo** button on top of the home hero G2 card: opens the language-matched demo video in a full-screen-capable player (site.js, any `[data-demo-open]`). Carries `data-gtm-id="home_hero_demo"`, so the cta_click tags fire too | `cta_text` = video key (`vaseline-uk-pulse`), `language`, `cta_id` = `home_hero_demo`, `funnel_stage` = consideration |
 | `demo_video_play` / `demo_video_progress` / `demo_video_complete` | A demo video starts, passes 50 %, reaches 95 % (modal on the home hero, inline on the Vaseline UK case page). The file follows the page language and switches when it changes | `cta_text` = video key, `language`, `cta_location` = modal / inline, `percent` = 50 (progress) |
 | `demo_video_fullscreen` | Full-screen button in the demo video player | `cta_text` = video key, `language`, `cta_location` = modal |
+| `holiday_video_view` | Christmas / New Year 2026 intro shown (home pages, until the end of 2 Jan 2027 in the visitor's time zone; `static/assets/js/holiday-2026.js`) | `language` = video language (en / zh / ru), `page_language` |
+| `holiday_video_continue` | The intro was closed with **Continue to website** or Esc | `cta_text` = continue_to_website / escape, `language`, `seconds` = playback position |
+| `holiday_video_sound` / `holiday_video_language` | Sound switched on / another video language picked in the intro | `language`, `from_language` |
+| `holiday_video_progress` / `holiday_video_complete` | The intro video passed 50 % / played to the end | `language`, `percent` = 50 (progress) |
 | `footer_badge_click` | Recognition badge in the footer (Gartner Cool Vendor, Zapier partner, G2 Users Love Us) | `cta_text` = badge text, `link_url` |
 | `language_switch` | Language chosen in the header or hero language menu (the visitor then lands on the `/<lang>/` copy) | `language`, `from_language` |
 | `rating_badge_click` | G2 / Capterra rating badge clicked (hero, footer, review sections) | `cta_id` = `rating_badge_g2` / `rating_badge_capterra` |

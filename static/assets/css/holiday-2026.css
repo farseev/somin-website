@@ -1,0 +1,30 @@
+/* Christmas / New Year 2026 intro (temporary) — see static/assets/js/holiday-2026.js */
+.hi { position: fixed; inset: 0; z-index: 10010; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 2.2vh, 22px);
+  padding: max(12px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); background: var(--ink); color: var(--on-ink); font-family: var(--display); overflow: hidden; animation: hi-in .35s ease both; }
+.hi *, .hi *::before { box-sizing: border-box; }
+.hi-bg { position: absolute; inset: -60px; z-index: -1; background: var(--ink) center / cover no-repeat; filter: blur(38px) brightness(.55); }
+.hi-langs { display: flex; flex: none; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(22, 32, 31, .72); }
+.hi-langs button { min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--on-ink-2); font: 700 14px var(--display); cursor: pointer; }
+.hi-langs button:hover { color: var(--on-ink); }
+.hi-langs button[aria-pressed="true"] { background: var(--on-ink); color: var(--ink); }
+.hi-stage { position: relative; flex: 0 1 auto; aspect-ratio: 4 / 5; width: min(100vw, calc((100vh - 176px) * .8)); width: min(100vw, calc((100dvh - 176px) * .8)); }
+.hi-video { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 20px; background: var(--ink); }
+.hi-snd { position: absolute; inset-inline-end: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 0 11px; border: 0; border-radius: 999px;
+  background: rgba(22, 32, 31, .86); color: var(--on-ink); font: 700 15px var(--display); cursor: pointer; }
+.hi-snd svg, .hi-play svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hi-snd span:empty { display: none; }
+.hi-snd.is-muted { padding: 0 18px 0 14px; background: var(--teal); color: var(--ink); animation: hi-pulse 1.6s ease-in-out 3; }
+.hi-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--teal); color: var(--ink); cursor: pointer; }
+.hi-play[hidden] { display: none; }
+.hi-play svg { width: 38px; height: 38px; fill: currentColor; }
+.hi-go { flex: none; min-height: 56px; padding: 0 34px; border: 0; border-radius: 999px; background: var(--teal); color: var(--ink); font: 800 18px/1.2 var(--display); cursor: pointer; transition: background .2s, transform .2s; }
+.hi-go:hover { background: var(--on-ink); }
+.hi-go.is-done { transform: scale(1.06); }
+.hi:focus { outline: none; }
+.hi button:focus-visible { outline: 3px solid var(--on-ink); outline-offset: 3px; }
+.hi.is-leaving { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+@keyframes hi-in { from { opacity: 0; } }
+@keyframes hi-pulse { 50% { transform: scale(1.06); } }
+@media (max-width: 600px) { .hi { padding-inline: 0; } .hi-video { border-radius: 0; } .hi-go { min-width: min(320px, calc(100vw - 48px)); } }
+@media (max-height: 560px) { .hi { flex-direction: row; gap: 24px; } .hi-langs { flex-direction: column; border-radius: 26px; } .hi-stage { width: calc((100vh - 24px) * .8); width: calc((100dvh - 24px) * .8); } .hi-go { padding: 0 22px; font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .hi, .hi-snd.is-muted { animation: none; } .hi.is-leaving, .hi-go { transition: none; } }
