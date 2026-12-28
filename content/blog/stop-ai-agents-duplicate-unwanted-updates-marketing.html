@@ -23,6 +23,7 @@
  "robots": "index,follow"
 }
 -->
+<style>@media (max-width:1000px){.post-grid-layout{grid-template-columns:minmax(0,1fr)}}</style>
 <p>Stop duplicate and unwanted updates by controlling the tools an AI agent can use, not by asking it to be careful. Give it read access first, put a person's approval in front of anything public or paid, make every write check whether it has already happened, and log each action. An instruction in a prompt can be forgotten. A permission that does not exist cannot be used.</p>
 <h2>Why do AI agents do the same thing twice?</h2>
 <p>The usual cause is a lost reply. The agent sends a request, such as "publish this post". The system publishes it, but the answer never comes back, perhaps because of a timeout. The agent sees no confirmation, decides that the step failed and tries again. Now there are two posts. A <a href="https://hackernoon.com/designing-idempotent-side-effect-contracts-for-ai-agents" target="_blank" rel="noopener">HackerNoon article on agent side effects</a> describes the same pattern with a refund that was paid twice, and its advice is short: treat an unknown result as something to look up, not as permission to repeat.</p>
