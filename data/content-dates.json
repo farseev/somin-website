@@ -1,7 +1,7 @@
 {
 "_doc": "Written by build.py: body fingerprint + last-changed date per indexable URL (sitemap lastmod, schema dateModified). Commit it.",
 "/": {"hash": "1ba0838620891f4c", "modified": "2026-12-24", "published": "2026-10-17"},
-"/about/": {"hash": "ccf6c12d65a43ec2", "modified": "2026-12-13", "published": "2026-10-17"},
+"/about/": {"hash": "baea04b7935b4d84", "modified": "2026-12-28", "published": "2026-10-17"},
 "/agencies-analytic-partners-case-study/": {"hash": "158c495a72890bbc", "modified": "2026-12-18", "published": "2026-08-03"},
 "/agencies-blak-labs-case-study/": {"hash": "7b4c534ab949d12b", "modified": "2026-12-18", "published": "2026-01-26"},
 "/agencies-click2view-asia-case-study/": {"hash": "472b5aa7aec3c5e8", "modified": "2026-11-08", "published": "2025-08-13"},
@@ -27,7 +27,7 @@
 "/authors/murtaza-hyder-magsi/": {"hash": "397f185f0a940103", "modified": "2026-12-13", "published": "2026-10-17"},
 "/authors/phil-lugovoi/": {"hash": "9f62f484d2c04b25", "modified": "2026-12-13", "published": "2026-10-17"},
 "/authors/yang-qi/": {"hash": "c48d8cec0a5395be", "modified": "2026-12-13", "published": "2026-10-17"},
-"/blog/": {"hash": "fb99959f3398df8e", "modified": "2026-12-13", "published": "2026-10-17"},
+"/blog/": {"hash": "c966845a040f68b7", "modified": "2026-12-28", "published": "2026-10-17"},
 "/brands-anti-scam-case-study/": {"hash": "fbe03ff16234f92f", "modified": "2026-10-18", "published": "2025-07-21"},
 "/brands-aplus-construction-case-study/": {"hash": "e040b81a920615f0", "modified": "2026-10-18", "published": "2025-12-09"},
 "/brands-ballroom-dance-academy-case-study/": {"hash": "63030ab5dbb29cdb", "modified": "2026-10-28", "published": "2026-06-08"},
