@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Private report</title>
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="googlebot" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Private, password-protected report for invited readers. Enter the password you were given to open it.">
+<link rel="canonical" href="https://somin.ai/reports/macorner-content-engine/">
+<meta property="og:title" content="Private report"><meta property="og:image" content="https://somin.ai/reports/macorner-assets/preview.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="gs">*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F7F8FA;color:#22252B;font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:20px}
+form{width:min(400px,100%);background:#fff;border:1px solid #dde1e8;border-radius:20px;padding:32px 28px;display:grid;gap:14px}h1{font-size:24px;line-height:1.2;margin:0}p{margin:0;color:#5b6270}label{font-weight:600}
+input,button{font:inherit;min-height:50px;border-radius:12px;width:100%}input{border:1px solid #aeb6c4;padding:0 14px;background:#fff;color:inherit}button{border:0;background:#22252B;color:#fff;font-weight:600;cursor:pointer}button:disabled{opacity:.6}:focus-visible{outline:3px solid #7d93dd;outline-offset:2px}#er{color:#a4262c;min-height:1.5em}</style></head>
+<body><form id="f"><h1>Private report</h1><p>Enter the password to open it.<br><span lang="vi">Nhập mật khẩu để mở báo cáo.</span></p><label for="p">Password / <span lang="vi">Mật khẩu</span></label><input id="p" type="password" autocomplete="current-password" autofocus required><button id="b">Open / <span lang="vi">Mở</span></button><p id="er" role="alert"></p></form>
+<script>
+(()=>{const S=Uint8Array.from(atob('l3noXhaHCxqfjEhm4mqAHw=='),c=>c.charCodeAt(0)),IT=900000,A='../macorner-assets/',SK='rk_f63cfa1a',$=i=>document.getElementById(i),sub=crypto.subtle;let key;
+const dec=async f=>{const r=await fetch0(A+f);if(!r.ok)throw Error('net');const b=await r.arrayBuffer();return sub.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))};
+const fetch0=window.fetch.bind(window),imp=(raw)=>sub.importKey('raw',raw,'AES-GCM',true,['decrypt']);
+async function open_(){const B=JSON.parse(new TextDecoder().decode(await dec('865af1f11ef9fcaa5d4c.bin')));
+ const U={},url=(p,t)=>U[p]=U[p]||dec(B.map[p]).then(b=>URL.createObjectURL(new Blob([b],{type:t})));
+ window.fetch=(u,o)=>{if(typeof u==='string'){if(B.files[u])return Promise.resolve(new Response(B.files[u]));if(B.map[u])return dec(B.map[u]).then(b=>new Response(b))}return fetch0(u,o)};
+ const fill=()=>document.querySelectorAll('video[data-mv]').forEach(v=>{const p=v.dataset.mv;v.removeAttribute('data-mv');url(p,'video/mp4').then(s=>{v.src=s;if(v.autoplay||v.hasAttribute('autoplay'))v.play().catch(()=>{})}).catch(()=>{})});
+ new MutationObserver(fill).observe(document.documentElement,{childList:true,subtree:true});
+ document.title=B.title;const l=document.createElement('link');l.rel='stylesheet';l.href=B.font;const st=document.createElement('style');st.textContent=B.css;$('gs').remove();document.head.append(l,st);
+ document.body.innerHTML=B.body;for(const j of B.js){const s=document.createElement('script');s.textContent=j;document.body.append(s)}
+ for(let i=0;i<7;i++)url('s/'+i+'.jpg','image/jpeg').then(u=>document.documentElement.style.setProperty('--s'+i,'url('+u+')')).catch(()=>{})}
+const say=t=>{$('er').textContent=t;$('b').disabled=false};
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('er').textContent='';try{const k=await sub.importKey('raw',new TextEncoder().encode($('p').value.trim()),'PBKDF2',false,['deriveKey']);key=await sub.deriveKey({name:'PBKDF2',salt:S,iterations:IT,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['decrypt']);const raw=btoa(String.fromCharCode(...new Uint8Array(await sub.exportKey('raw',key))));await open_();try{sessionStorage.setItem(SK,raw)}catch(x){}}catch(x){say(x.message==='net'||x instanceof TypeError?'Could not load. Check the connection and try again. / Không tải được, hãy thử lại.':'That password is not right. / Mật khẩu chưa đúng.')}};
+let raw;try{raw=sessionStorage.getItem(SK)}catch(x){}
+if(raw){$('b').disabled=true;imp(Uint8Array.from(atob(raw),c=>c.charCodeAt(0))).then(k=>{key=k;return open_()}).catch(()=>{try{sessionStorage.removeItem(SK)}catch(x){}$('b').disabled=false})}
+})();
+</script></body></html>
