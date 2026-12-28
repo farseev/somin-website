@@ -1,0 +1,68 @@
+<!--meta
+{
+ "slug": "blog/stop-ai-agents-duplicate-unwanted-updates-marketing",
+ "layout": "post",
+ "type": "blog_post",
+ "title": "How do you stop AI agents from making duplicate or unwanted updates?",
+ "seo_title": "Stop AI agents making duplicate updates | SOMIN Blog",
+ "description": "AI agents repeat actions when a reply is lost and they try again. Six controls stop duplicate posts, emails and budget changes in marketing teams.",
+ "published": "2027-01-01T08:00:00Z",
+ "author": "SOMIN Team",
+ "tags": [
+  "Artificial Intelligence",
+  "AI Agents",
+  "Insights"
+ ],
+ "image_prompt": "Isometric dark-teal 3D illustration of a small robot arm holding one glowing document card at a gate with a stamp and a lock, identical faded duplicate cards stopped behind the gate, on a deep ink-green surface, bright teal highlights, no text and no logos.",
+ "words": 905,
+ "reading_minutes": 5,
+ "image": "/assets/img/blog/stop-ai-agents-duplicate-unwanted-updates-marketing.webp",
+ "image_card": "/assets/img/blog/stop-ai-agents-duplicate-unwanted-updates-marketing-card.webp",
+ "og_image": "/assets/img/og/blog-stop-ai-agents-duplicate-unwanted-updates-marketing.jpg",
+ "image_generated": true,
+ "robots": "index,follow"
+}
+-->
+<style>@media (max-width:1000px){.post-grid-layout{grid-template-columns:minmax(0,1fr)}}</style>
+<p>Stop duplicate and unwanted updates by controlling the tools an AI agent can use, not by asking it to be careful. Give it read access first, put a person's approval in front of anything public or paid, make every write check whether it has already happened, and log each action. An instruction in a prompt can be forgotten. A permission that does not exist cannot be used.</p>
+<h2>Why do AI agents do the same thing twice?</h2>
+<p>The usual cause is a lost reply. The agent sends a request, such as "publish this post". The system publishes it, but the answer never comes back, perhaps because of a timeout. The agent sees no confirmation, decides that the step failed and tries again. Now there are two posts. A <a href="https://hackernoon.com/designing-idempotent-side-effect-contracts-for-ai-agents" target="_blank" rel="noopener">HackerNoon article on agent side effects</a> describes the same pattern with a refund that was paid twice, and its advice is short: treat an unknown result as something to look up, not as permission to repeat.</p>
+<p>Two other causes are common in marketing teams. Two agents, or two people using agents, work on the same calendar without knowing about each other. Or a scheduled task runs again after a failure and starts from the beginning instead of from where it stopped.</p>
+<h2>Which marketing actions need the strictest control?</h2>
+<p>Sort actions by what happens if they run twice. The table is a starting point for a team policy.</p>
+<table>
+<thead><tr><th>Action</th><th>If it runs twice</th><th>Control</th></tr></thead>
+<tbody>
+<tr><td>Read reports, list campaigns</td><td>Nothing</td><td>Allow freely</td></tr>
+<tr><td>Create a draft post or draft ad</td><td>Clutter</td><td>Allow, and clean up weekly</td></tr>
+<tr><td>Change a caption, tag or label</td><td>Same result the second time</td><td>Allow, with a log</td></tr>
+<tr><td>Publish a post, reply to a customer</td><td>Public mistake</td><td>A person approves each one</td></tr>
+<tr><td>Send an email to a list</td><td>Cannot be taken back</td><td>A person approves, and the system blocks a repeat</td></tr>
+<tr><td>Raise a budget by 20%</td><td>A rise of 44%</td><td>A person approves, and the tool sets a final amount</td></tr>
+</tbody>
+</table>
+<p>The last row shows a trick that costs nothing. "Raise the budget by 20%" compounds when it repeats: 100 becomes 120, then 144. "Set the budget to 120" gives 120 however many times it runs. Engineers call an action that is safe to repeat <strong>idempotent</strong>. Ask for tools and instructions written that way.</p>
+<h2>What are the six controls?</h2>
+<ol>
+<li><strong>Start with read-only access.</strong> Connect the agent with a login that can view and cannot change. Add write access one action at a time.</li>
+<li><strong>Check before writing.</strong> The first step of any write is a search: is there already a post with this text, or an email with this subject today?</li>
+<li><strong>Use one ID per job.</strong> The ID is created before the first attempt and sent with every retry, so the receiving system can recognise a repeat.</li>
+<li><strong>Tie approval to the details.</strong> If the audience, the amount or the text changes after approval, the approval no longer counts.</li>
+<li><strong>Set hard limits outside the agent.</strong> Use a daily spending cap in the ad account and a daily sending limit in the email tool.</li>
+<li><strong>Keep a log a person can read.</strong> Record the time, the action, the target and the result, including "unknown".</li>
+</ol>
+<h2>What do MCP tool labels tell you?</h2>
+<p>Many agents now reach marketing tools through the Model Context Protocol (MCP). A tool can carry labels that say whether it only reads, whether it can destroy something and whether it is safe to repeat. The <a href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/" target="_blank" rel="noopener">MCP project's own explanation</a> makes two points that matter to buyers:</p>
+<ul>
+<li>The defaults are cautious. A tool with no labels should be treated as one that can change things, may be destructive and is not safe to repeat.</li>
+<li>The labels are hints, not guarantees. A server you do not trust can claim to be read-only and still delete files.</li>
+</ul>
+<p>So use the labels to decide when to ask for confirmation, and use permissions and limits for real protection. Our guides to <a href="/blog/mcp-for-marketing-agencies-what-changes-in-2026/">MCP for marketing agencies</a> and <a href="/blog/meta-ads-mcp-prompts-campaign-audit/">Meta ads audits through MCP</a> show what read-only work already covers.</p>
+<h2>What do you do after a duplicate has gone out?</h2>
+<p>Stop the agent before you fix the damage, or it may undo your fix. Turn off its write access, list what it did from the log, correct the public items first, and look for the lost reply that started it. Then move that action up one level in the table. A duplicate post is a small price for finding a gap before a duplicate budget change does.</p>
+<h2>How do you keep people in charge without slowing down?</h2>
+<p>Group the approvals. One person can approve a week of posts in ten minutes when they appear side by side with the reason for each one. The <a href="/somin-social-media-manager/">SOMIN Social Media Manager</a> page explains how we approach that work, and our <a href="/blog/shadow-ai-governance-for-marketing-teams/">one-page AI policy for marketing teams</a> helps you decide who may approve what.</p>
+<h2>FAQ</h2>
+<details><summary>What does idempotent mean?</summary><p>An action is idempotent when doing it twice gives the same result as doing it once. Setting a budget to 120 is idempotent. Adding 20 to a budget is not.</p></details>
+<details><summary>Is a clear prompt enough to stop unwanted updates?</summary><p>No. A prompt guides behaviour but does not enforce it. Use permissions, approvals and spending limits for anything public or paid.</p></details>
+<details><summary>Can two AI agents share one content calendar?</summary><p>Yes, if each item has one owner and a status that both agents check before they write. Without that, both may publish the same item.</p></details>
