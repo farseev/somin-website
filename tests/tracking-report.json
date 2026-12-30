@@ -1,8 +1,13 @@
 {
  "base": "https://somin.ai",
- "passed": 73,
- "total": 76,
+ "passed": 80,
+ "total": 81,
  "results": [
+  {
+   "test": "Analytics hit hosts are unreachable from the test browser (no hit can leak)",
+   "ok": true,
+   "detail": ""
+  },
   {
    "test": "tracking.js loaded once",
    "ok": true,
@@ -61,7 +66,7 @@
   {
    "test": "Attribution captured (utm + gclid + fbclid)",
    "ok": true,
-   "detail": "{\"utm_source\": \"test_src\", \"utm_medium\": \"cpc\", \"utm_campaign\": \"migration_qa\", \"gclid\": \"TEST_GCLID\", \"fbclid\": \"TEST_FBCLID\", \"landing_page\": \"/\", \"referrer\": \"\", \"ga_client_id\": \"197829927.17969972"
+   "detail": "{\"utm_source\": \"test_src\", \"utm_medium\": \"cpc\", \"utm_campaign\": \"migration_qa\", \"gclid\": \"TEST_GCLID\", \"fbclid\": \"TEST_FBCLID\", \"landing_page\": \"/\", \"referrer\": \"\", \"ga_client_id\": \"401268736.17986195"
   },
   {
    "test": "Calendly opens as popup (not new tab)",
@@ -121,7 +126,7 @@
   {
    "test": "Hidden fields passed (utm_source, li_fat_id, page_path, lead_type)",
    "ok": true,
-   "detail": "#utm_source=linkedin&utm_campaign=q4_test&li_fat_id=TEST_LI&landing_page=/somin-for-brands/&ga_client_id=774869559.1796997311&page_url=https://somin.ai/somin-for-brands/&page_path=/somin-for-brands/&cta_id=brands_hero_ta"
+   "detail": "#utm_source=linkedin&utm_campaign=q4_test&li_fat_id=TEST_LI&landing_page=/somin-for-brands/&ga_client_id=1876202373.1798619606&page_url=https://somin.ai/somin-for-brands/&page_path=/somin-for-brands/&cta_id=brands_hero_t"
   },
   {
    "test": "Typeform onReady \u2192 lead_form_ready",
@@ -244,8 +249,8 @@
    "detail": "45 cards"
   },
   {
-   "test": "Section filter works (creators = 6)",
-   "ok": false,
+   "test": "Section filter works (creators = 7)",
+   "ok": true,
    "detail": "7"
   },
   {
@@ -266,7 +271,7 @@
   {
    "test": "case_study_form_submit + case_study_auto_download tracked",
    "ok": true,
-   "detail": "page_view,page_view,page_view,generate_lead,page_view,thank_you_view,scroll,case_study_auto_download"
+   "detail": "page_view,page_view,generate_lead,page_view,thank_you_view,scroll,case_study_auto_download"
   },
   {
    "test": "Lead conversions fire exactly once (GA4 / Meta / LinkedIn 20526508)",
@@ -291,7 +296,7 @@
   {
    "test": "Hidden fields lead_type=plugin, utm_source, cta_id",
    "ok": true,
-   "detail": "#utm_source=plugin_test&utm_campaign=mm_plugin&landing_page=/&ga_client_id=1121286182.1796997349&page_url=https://somin.ai/&page_path=/&cta_id=home_hero_plugin&lead_type=plugin"
+   "detail": "#utm_source=plugin_test&utm_campaign=mm_plugin&landing_page=/&ga_client_id=1887333218.1798619642&page_url=https://somin.ai/&page_path=/&cta_id=home_hero_plugin&lead_type=plugin"
   },
   {
    "test": "Redirect to /thank-you-plugin/?rid=\u2026",
@@ -341,7 +346,7 @@
   {
    "test": "Loop replay loads and plays when scrolled into view",
    "ok": true,
-   "detail": "{\"src\": \"https://somin.ai/assets/video/listen-landscape-report.mp4\", \"rs\": 4, \"t\": 2.4439}"
+   "detail": "{\"src\": \"https://somin.ai/assets/video/listen-landscape-report.mp4\", \"rs\": 4, \"t\": 2.3878}"
   },
   {
    "test": "Step tab switches the replay (Make \u2192 Figma)",
@@ -379,9 +384,29 @@
    "detail": "article_read_50,article_read_90,page_view,scroll"
   },
   {
-   "test": "All 22 pages load with no JS errors and exactly one GTM container",
-   "ok": false,
-   "detail": "[{\"path\": \"/sitemap-en.xml\", \"status\": 200, \"gtm_containers\": 0, \"errors\": []}, {\"path\": \"/sitemap-zh-hans.xml\", \"status\": 200, \"gtm_containers\": 0, \"errors\": []}, {\"path\": \"/sitemap-zh-hant.xml\", \"status\": 200, \"gtm_containers\": 0, \"errors\": []}, {\"path\": \"/sitemap-ja.xml\", \"status\": 200, \"gtm_containers\": 0, \"errors\": []}, {\"path\": \"/sitemap-th.xml\", \"status\": 200, \"gtm_containers\": 0, \"errors\": []}, {\"path\": \"/sitemap-ko.xml\", \"status\": 200, \"gtm_containers\": 0, \"errors\": []}, {\"path\": \"/sitemap-vi.xml\", \"status\": 200, \"gtm_containers\": 0, \"errors\": []}, {\"path\": \"/sitemap-id.xml\", \"status\""
+   "test": "CONFIG.engaged_time is 30 s / engaged_30s",
+   "ok": true,
+   "detail": "{\"seconds\": 30, \"event\": \"engaged_30s\"}"
+  },
+  {
+   "test": "engaged_30s pushed once after the visible time",
+   "ok": true,
+   "detail": "[{\"event\": \"somin_event\", \"event_name\": \"engaged_30s\", \"event_id\": \"08714e2d-e7e0-4288-86f7-91df58f14311\", \"funnel_stage\": \"engagement\", \"cta_text\": \"\", \"cta_location\": \"/about/\", \"engaged_seconds\": 1, \"page_type\": \"company\"}]"
+  },
+  {
+   "test": "engaged_30s not repeated on the same page view",
+   "ok": true,
+   "detail": "1x"
+  },
+  {
+   "test": "GA4 engaged_30s (forwarded by the GTM somin_event tag)",
+   "ok": true,
+   "detail": "engaged_30s,page_view"
+  },
+  {
+   "test": "All 273 pages load with no JS errors and exactly one GTM container",
+   "ok": true,
+   "detail": "[]"
   }
  ]
 }
