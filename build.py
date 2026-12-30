@@ -2508,14 +2508,15 @@ def build_lang_redirects():
     language build so it only fills URLs that no page took; it never overwrites a page."""
     n = 0
     for src, dst in CFG['redirects'].items():
-        if not (src.startswith('/') and dst.startswith('/')) or '?' in dst or src.split('/')[1] in i18n.SEGS:
+        if not src.startswith('/') or '?' in dst or src.split('/')[1] in i18n.SEGS:
             continue
+        external = not dst.startswith('/')           # e.g. /es/login/ -> cloud.somin.ai: the same target in every language
         path, _, frag = dst.partition('#')
         for seg in sorted(i18n.SEGS):
             out = OUT / seg / src.strip('/') / 'index.html'
             if out.exists():
                 continue
-            local = (f'/{seg}{path}' if (OUT / seg / path.strip('/') / 'index.html').exists() else path) + (f'#{frag}' if frag else '')
+            local = dst if external else (f'/{seg}{path}' if (OUT / seg / path.strip('/') / 'index.html').exists() else path) + (f'#{frag}' if frag else '')
             write_redirect(f'/{seg}{src}', local)
             n += 1
     return n
